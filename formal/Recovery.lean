@@ -387,3 +387,18 @@ example : (360 : Nat)^3*8=373248000 ∧ 2*360^3*8=746496000 := by decide
 #print axioms compatible_relabel
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Algebraic core of Sah's lemma: invert a nonzero central scalar minus one.
+-- This is not a formalization of Galois cohomology or Poitou-Tate duality.
+theorem invertible_scalar_coboundary
+    {F V : Type*} [Field F] [AddCommGroup V] [Module F V]
+    (s : F) (hs : s ≠ 0) (A : V →ₗ[F] V) (x y : V)
+    (h : s • x = A y - y) :
+    x = A (s⁻¹ • y) - s⁻¹ • y := by
+  rw [map_smul, ← smul_sub, ← h, smul_smul, inv_mul_cancel₀ hs, one_smul]
+
+#print axioms invertible_scalar_coboundary
+
+end InverseGalois
