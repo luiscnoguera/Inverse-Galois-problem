@@ -14,3 +14,9 @@ Author/project: Luis Noguera. Use main as source of state; preserve attribution.
 2. Generalize one-place residue lemma to even inertia via a precise local criterion and base-change degree; verify the new geometric group by linear disjointness.
 3. Seek a family with unsolved controlled realization, not just a known group.
 4. Extend Lean formalization from the group lemmas to module Kummer independence, then actual field extensions. Do not use sorry, custom axioms or assumed target conclusions to report full verification.
+
+## Round 3 checkpoint
+- Initial Lean audit passed at 72dfc1a, run 49384652722. Logs show only standard Lean axioms (propext, Quot.sound) for the four printed theorems.
+- Read ROUND-03.md. The simultaneous compression requires common rational zero and support <=3 rational points (or extra residues killed by residue-field squareclasses). Perfectness may be replaced by disjointness from the auxiliary V4 cover.
+- Nonabelian private-branch proof only supplies permutation actions and the specified centerless stabilizer criterion. It does not solve arbitrary outer actions.
+- Next: target a concrete open group by using a known almost-simple realization, checking stabilizer outer actions and actual arithmetic descent. Do not count known wreath closure as a new open-case solution.

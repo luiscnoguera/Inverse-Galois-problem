@@ -34,3 +34,18 @@ for ell,q,r in [(2,5,29),(3,19,487),(5,101,9551)]:
     assert (q-1)%(2*ell)==0 and (r-1)%(2*ell)==0
     print("common quotient:",ell,q,r)
 print("All arithmetic checks passed.")
+
+# Round 3: symbolic identities; these do not certify the arithmetic geometry.
+u,s0=s.symbols("u s0")
+D=s0-(s0-1)*u**2
+N=-s0+2*(s0-1)*u-(s0-1)*u**2
+Y=s0-2*s0*u+(s0-1)*u**2
+assert s.expand(s0*N**2-D**2-(s0-1)*Y**2)==0
+R=2*(u*u-2*u+2)**2/(u*u-2)**2
+assert s.cancel(R-1-(u*u-4*u+2)**2/(u*u-2)**2)==0
+assert s.cancel(R.subs(u,s.Rational(1,2))-2)!=0  # nonconstant check
+for n in [9,10]:
+    f=x**n-t*x+t
+    assert s.expand(s.discriminant(f,x)-(-1)**(n*(n-1)//2)*t**(n-1)*(n**n-(n-1)**(n-1)*t))==0
+assert 60**6==46656000000
+print("Round 3 symbolic identities passed.")

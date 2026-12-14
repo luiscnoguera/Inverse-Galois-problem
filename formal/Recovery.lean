@@ -65,3 +65,36 @@ example : (225 - 1) / 2 % 4 = 0 := by decide
 #print axioms surjective_of_two_element_kernel
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Polynomial certificate for the rational parametrization of the conic.
+theorem conic_parameter_identity (s u : ℚ) :
+    s * (-s + 2*(s-1)*u - (s-1)*u^2)^2 -
+      (s-(s-1)*u^2)^2 =
+    (s-1)*(s-2*s*u+(s-1)*u^2)^2 := by
+  ring
+
+-- Numeric core of the sharp Riemann-Hurwitz parity barrier.
+-- The geometric ramification inequality is a hypothesis, not formalized here.
+theorem parity_fiber_bound (r d : ℤ) (hd : 0 < d)
+    (h : r*d ≤ 4*d-4) : r ≤ 3 := by
+  by_contra hn
+  have hr : 4 ≤ r := by omega
+  have hm : 4*d ≤ r*d := mul_le_mul_of_nonneg_right hr (le_of_lt hd)
+  omega
+
+-- Explicit s=2 numerator identity for the three-point map.
+theorem three_point_identity (u : ℚ) :
+    2*(u^2-2*u+2)^2 - (u^2-2)^2 =
+      (u^2-4*u+2)^2 := by
+  ring
+
+-- Norm certificate used in the four-support Brauer-class example.
+example : (0 : ℤ)^2 - 2*1^2 = -2 := by norm_num
+
+#print axioms conic_parameter_identity
+#print axioms parity_fiber_bound
+#print axioms three_point_identity
+
+end InverseGalois

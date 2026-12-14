@@ -25,3 +25,9 @@ No novelty or full formal certification is claimed. The Lean files target the re
 - Python: `python -m pip install sympy==1.14.0`, then `python experiments/verify.py`.
 - Lean 4 / mathlib: `lake update`, `lake exe cache get`, `lake env lean formal/Recovery.lean`.
 - CI: [Actions](../../actions).
+
+## Round 3 — rational transformations and nonabelian kernels
+
+[Full proofs and controls](research/ROUND-03.md): simultaneous central binary obstruction compression with a degree-four rational map; sharp three-fiber parity bound and a four-point residue-field example; explicit trinomial quotient families for spin lifts; private geometric branch sets for permutational nonabelian kernels; centerless stabilizer criterion. Classical antecedents acknowledged; no general IGP or novelty claim.
+
+The initial four Lean lemmas and six finite examples compiled successfully at [72dfc1a, run 49384652722](https://github.com/luiscnoguera/Inverse-Galois-problem/actions/runs/49384652722). New Round 3 Lean statements check the conic identity and numerical parity bound, not the full geometric proofs.
