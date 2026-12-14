@@ -416,3 +416,23 @@ example : (60 : ℕ)*2*16 = 1920 := by decide
 #print axioms binary_repair_parameters
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Exact polynomial identity of Malle's second parameter family.
+theorem second_family_discriminant_factor (a t : ℚ) :
+    4*(t^2+(8*a^4-688*a^3+16524*a^2-157464*a+531441)*t+
+      4*a^4*(2*a^2-44*a+243)^2) =
+    (2*t+8*a^4-688*a^3+16524*a^2-157464*a+531441)^2+
+      (2*a-27)^4*(8*a-81)^3 := by ring
+
+theorem cyclic_induction_mod_seven :
+    ∀ u w : ZMod 7, 6*u^2=w^2 → u=0 ∧ w=0 := by decide
+
+example : (2 : ℤ)*1299078 = 11*486^2 := by decide
+example : (19 : ℕ)*151=2869 ∧ 120*125=15000 := by decide
+
+#print axioms second_family_discriminant_factor
+#print axioms cyclic_induction_mod_seven
+
+end InverseGalois
