@@ -8,6 +8,8 @@ Let 1 -> M -> E -> H -> 1 be an extension with M an elementary abelian p-group, 
 
 At the real place a trivial rho obviously lifts, and for p odd even a nontrivial involution lifts by Schur–Zassenhaus. Local lifts need not be proper.
 
+A second sufficient local lifting condition handles p-divisible inertia: assume the quotient is tamely ramified at l != p, D is cyclic, and l=1 modulo p*|I|. Write D=<d>, rho(tau)=d^a and rho(phi)=d^b for tame inertia and Frobenius generators. Pick x lifting d. The order of x^a divides p*|I|, which is prime to l and divides l-1; send tau to x^a and phi to x^b. They commute and satisfy the tame relation phi*tau*phi^(-1)=tau^l. This gives a continuous local lift. Consequently the odd-characteristic theorem below also holds if at every finite place either the prime-to-p inertia condition or this cyclic tame congruence condition holds. The latter matters: prime-to-p inertia everywhere is impossible for a quotient H having a nontrivial p-group quotient, since that would give a nontrivial extension of Q unramified at every finite prime, contradicting Minkowski. The stronger two-alternative criterion avoids that structural obstruction but still does not construct a suitable quotient for arbitrary H.
+
 ## 2. A global injectivity theorem in odd characteristic
 
 Let V=M^D=Hom(M,mu_p), the Cartier dual with its cyclotomic twist. Write K'=K(zeta_p), J=Gal(K'/Q). V becomes trivial over K'. For any finite Galois module V trivialized by K', the inflation map identifies Sha^1(Q,V) with
