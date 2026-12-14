@@ -436,3 +436,27 @@ example : (19 : ℕ)*151=2869 ∧ 120*125=15000 := by decide
 #print axioms cyclic_induction_mod_seven
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- These check only numerical algebra, not the Galois or cohomology arguments.
+theorem second_conic_example :
+    (3 : ℚ)*2^2 - 2*22*(1/2)^2 = 1 := by norm_num
+
+theorem conic_mod_five :
+    ∀ u w : ZMod 5, 3*u^2=w^2 → u=0 ∧ w=0 := by decide
+
+theorem relative_constant_discriminant (t : ℚ) :
+    t^2+(8*(81/8)^4-688*(81/8)^3+16524*(81/8)^2-
+      157464*(81/8)+531441)*t+
+      4*(81/8)^4*(2*(81/8)^2-44*(81/8)+243)^2 =
+    (t+531441/1024)^2 := by ring
+
+example : (13613 : ℕ)^2 = 185313769 := by decide
+example : (729 : ℕ)^2*12=6377292 := by decide
+
+#print axioms second_conic_example
+#print axioms conic_mod_five
+#print axioms relative_constant_discriminant
+
+end InverseGalois
