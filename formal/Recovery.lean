@@ -402,3 +402,17 @@ theorem invertible_scalar_coboundary
 #print axioms invertible_scalar_coboundary
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Arithmetic only; not a formalization of cohomology or local Galois theory.
+theorem binary_repair_parameters :
+    (3125 : ℚ) - (16/3)^2 = 27869/9 := by norm_num
+
+example : (27869 : ℕ) = 29*31^2 := by decide
+example : (937 : ℕ) % 8 = 1 := by decide
+example : (60 : ℕ)*2*16 = 1920 := by decide
+
+#print axioms binary_repair_parameters
+
+end InverseGalois
