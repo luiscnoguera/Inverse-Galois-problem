@@ -332,3 +332,29 @@ example : Nat.lcm (Nat.lcm 7 9) 2 = 126 := by decide
 #print axioms cubic_parameter_seven
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Exact rational parameter identity for the positive split conic.
+theorem biquadratic_parameter_identity (s : ℚ) :
+    2*(s^2-2*s+2)^2-(-s^2+4*s-2)^2=(s^2-2)^2 := by
+  ring
+
+theorem biquadratic_three_points :
+    (2 : ℤ)*1^2-1^2=1 ∧
+    (2 : ℤ)*5^2-7^2=1 ∧
+    (2 : ℤ)*29^2-41^2=1 := by norm_num
+
+-- Only the finite residue obstruction, not the Q_3 lifting argument.
+theorem biquadratic_mod_three :
+    ∀ u v w : ZMod 3, 3*u^2-25*v^2=w^2 → v=0 ∧ w=0 := by
+  decide
+
+example : (360 : Nat)*4=1440 ∧ 360^2*4=518400 ∧ 360^3*4=186624000 := by decide
+example : Nat.lcm (Nat.lcm 3 4) 5=60 := by decide
+
+#print axioms biquadratic_parameter_identity
+#print axioms biquadratic_three_points
+#print axioms biquadratic_mod_three
+
+end InverseGalois

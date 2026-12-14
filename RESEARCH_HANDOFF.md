@@ -45,3 +45,6 @@ One equivalent open target: cyclic-witness fusion on attainable conjugacy-class 
 
 ## Round 9
 Prime-power fusion is equivalent to IGP by Fein–Kantor–Schacher; normal nilpotent absorption is proven via a split embedding theorem. Actual cubic outer auxiliary cover for PSL2(8) located (Matzat/Mueller); identify exact cubic quotient by a constant twist and a Frobenius test. Explicit specialization t=6376/27 with prescribed Q(zeta_7)^+ and exact group 1512; general arbitrary cyclic cubic and S^r extensions over any realized quotient by independent parameters. See ROUND-09.md and experiment script. No general IGP proof or novelty claim. Round 8 CI green; Round 9 Lean pending.
+
+## Round 10
+Malle–Matzat regular Aut(A6) cover with labelled V4 quotient. Exact twisted parameter criterion (a,-5b)=0. Three explicit independent lifts over Q(sqrt(2),sqrt(5)) at t=2,50,1682, fibre product order 186624000; local mod-3 counterexample to universal descent for the labelled Q(sqrt(3),sqrt(5)). Conditional transfer to A6^r with split stabilizer conics. See ROUND-10.md and experiment script. Round 9 CI green; Round 10 CI pending. No general IGP proof. Main untouched.
