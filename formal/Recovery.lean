@@ -358,3 +358,32 @@ example : Nat.lcm (Nat.lcm 3 4) 5=60 := by decide
 #print axioms biquadratic_mod_three
 
 end InverseGalois
+
+namespace InverseGalois
+
+theorem compatible_three_conics :
+    (41 : ℤ)*9^2-5*241*1^2=46^2 ∧
+    (41 : ℤ)*89^2-5*401*4^2=541^2 ∧
+    (241 : ℤ)*233^2-5*401*12^2=3577^2 := by norm_num
+
+theorem compatible_norm_witness :
+    (93 : ℤ)^2-41*8^2=25*241 := by norm_num
+
+theorem compatible_relabel :
+    (3 : ℚ)*(2/3)^2-75*(1/15)^2=1 := by norm_num
+
+-- Finite residues only; the primitive Q_p descent is written in ROUND-11.
+example : ∀ u v w : ZMod 3, 3*u^2-55*v^2=w^2 → v=0 ∧ w=0 := by decide
+example : ∀ u v w : ZMod 5, 3*u^2-165*v^2=w^2 → u=0 ∧ w=0 := by decide
+example : ∀ u v w : ZMod 3, 11*u^2-15*v^2=w^2 → u=0 ∧ w=0 := by decide
+example : ∀ u v w : ZMod 3, 11*u^2-165*v^2=w^2 → u=0 ∧ w=0 := by decide
+example : ∀ u v w : ZMod 5, 33*u^2-15*v^2=w^2 → u=0 ∧ w=0 := by decide
+example : ∀ u v w : ZMod 3, 33*u^2-55*v^2=w^2 → v=0 ∧ w=0 := by decide
+
+example : (360 : Nat)^3*8=373248000 ∧ 2*360^3*8=746496000 := by decide
+
+#print axioms compatible_three_conics
+#print axioms compatible_norm_witness
+#print axioms compatible_relabel
+
+end InverseGalois

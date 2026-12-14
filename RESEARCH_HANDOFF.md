@@ -48,3 +48,6 @@ Prime-power fusion is equivalent to IGP by Fein–Kantor–Schacher; normal nilp
 
 ## Round 10
 Malle–Matzat regular Aut(A6) cover with labelled V4 quotient. Exact twisted parameter criterion (a,-5b)=0. Three explicit independent lifts over Q(sqrt(2),sqrt(5)) at t=2,50,1682, fibre product order 186624000; local mod-3 counterexample to universal descent for the labelled Q(sqrt(3),sqrt(5)). Conditional transfer to A6^r with split stabilizer conics. See ROUND-10.md and experiment script. Round 9 CI green; Round 10 CI pending. No general IGP proof. Main untouched.
+
+## Round 11
+Compatible selection for every finite abelian H via cyclotomic private primes, all stabilizer conics split, central extensions of bounded exponent and mixed A x N kernels with covered simple factors. Explicit K=Q(sqrt41,sqrt241,sqrt401), three independent A6 lifts and central D8 lift, final group order 746496000. Relabel repairs unlabelled Q(sqrt3,sqrt5); all six labelings fail for Q(sqrt3,sqrt11) in the same family. Recent Jaswal preprint gives weak lifts, not proper ones. Prescribed S3 quotient x³-17x+17 also works for A6^r. Main untouched. No general IGP proof; Lean arithmetic scope only. Round 10 CI green.
