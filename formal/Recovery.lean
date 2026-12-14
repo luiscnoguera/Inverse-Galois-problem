@@ -201,11 +201,81 @@ example : (29 : ZMod 89)^44 = -1 := by decide
 example : (45 : ZMod 89)^44 = 1 := by decide
 example : (39 : ZMod 41)^20 = 1 := by decide
 example : (17 : ZMod 41)^20 = -1 := by decide
-example : (1652 : ZMod 2699)^1349 = -1 := by decide
+set_option maxRecDepth 10000 in
+theorem spin_euler_certificate : (1652 : ZMod 2699)^1349 = -1 := by
+  have h2 : (1652 : ZMod 2699)^2 = 415 := by decide
+  have h4 : (1652 : ZMod 2699)^4 = 2188 := by
+    rw [show (4 : ℕ) = 2*2 by decide, pow_mul, h2]
+    decide
+  have h8 : (1652 : ZMod 2699)^8 = 2017 := by
+    rw [show (8 : ℕ) = 4*2 by decide, pow_mul, h4]
+    decide
+  have h16 : (1652 : ZMod 2699)^16 = 896 := by
+    rw [show (16 : ℕ) = 8*2 by decide, pow_mul, h8]
+    decide
+  have h32 : (1652 : ZMod 2699)^32 = 1213 := by
+    rw [show (32 : ℕ) = 16*2 by decide, pow_mul, h16]
+    decide
+  have h64 : (1652 : ZMod 2699)^64 = 414 := by
+    rw [show (64 : ℕ) = 32*2 by decide, pow_mul, h32]
+    decide
+  have h128 : (1652 : ZMod 2699)^128 = 1359 := by
+    rw [show (128 : ℕ) = 64*2 by decide, pow_mul, h64]
+    decide
+  have h256 : (1652 : ZMod 2699)^256 = 765 := by
+    rw [show (256 : ℕ) = 128*2 by decide, pow_mul, h128]
+    decide
+  have h512 : (1652 : ZMod 2699)^512 = 2241 := by
+    rw [show (512 : ℕ) = 256*2 by decide, pow_mul, h256]
+    decide
+  have h1024 : (1652 : ZMod 2699)^1024 = 1941 := by
+    rw [show (1024 : ℕ) = 512*2 by decide, pow_mul, h512]
+    decide
+  calc
+    (1652 : ZMod 2699)^1349 =
+      (1652 : ZMod 2699)^1024 * (1652 : ZMod 2699)^256 *
+      (1652 : ZMod 2699)^64 * (1652 : ZMod 2699)^4 * 1652 := by
+        rw [show (1349 : ℕ) = 1024+256+64+4+1 by decide]
+        simp only [pow_add, pow_one]
+    _ = -1 := by rw [h1024, h256, h64, h4]; decide
+
+#print axioms spin_euler_certificate
 example : (168 : Nat)*4=672 ∧ 336*8=2688 := by decide
 
 #print axioms lamacchia_twist_value
 #print axioms lamacchia_doubling_x
 #print axioms lamacchia_short_x
+
+end InverseGalois
+
+namespace InverseGalois
+
+-- Abstract core: an injective normalized cohomology invariant detects
+-- annihilation under a pullback acting as multiplication by m.
+theorem annihilate_via_injective_invariant
+    {A B : Type*} [AddCommGroup A] [AddCommGroup B]
+    (i : A →+ B) (f : A →+ A) (hi : Function.Injective i)
+    (m : ℕ) (a : A) (ha : m • a = 0)
+    (hf : i (f a) = m • i a) : f a = 0 := by
+  apply hi
+  rw [hf, ← map_nsmul, ha, map_zero]
+
+-- Exact osculation identity: numerator form avoids denominators.
+theorem lamacchia_osculation (b : ℚ) :
+    (-40365985742515107*b^2+86659846520832*b+75912108097351077196)^2
+    - (8710443661 : ℚ)^2*(-8710443661)*
+       (27*b^4+9258408*b^2-8719702096) =
+    21664961630208*(b-1)^3*
+      (76033206054578622517*b+227776690277795746695) := by
+  ring
+
+theorem lamacchia_new_parameter :
+    76033206054578622517 *
+      (-227776690277795746695 / 76033206054578622517 : ℚ) +
+      227776690277795746695 = 0 := by norm_num
+
+#print axioms annihilate_via_injective_invariant
+#print axioms lamacchia_osculation
+#print axioms lamacchia_new_parameter
 
 end InverseGalois
