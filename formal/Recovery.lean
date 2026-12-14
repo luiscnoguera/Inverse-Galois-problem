@@ -279,3 +279,28 @@ theorem lamacchia_new_parameter :
 #print axioms lamacchia_new_parameter
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Finite induction only. The arithmetical fusion hypothesis is NOT proved.
+theorem finite_witness_accumulation
+    {W C : Type*} (good : W → C → Prop) (w0 : W)
+    (step : ∀ w : W, ∀ c : C, ∃ v : W,
+       good v c ∧ ∀ d : C, good w d → good v d)
+    (cs : List C) :
+    ∃ w : W, ∀ c ∈ cs, good w c := by
+  induction cs with
+  | nil => exact ⟨w0, by simp⟩
+  | cons c cs ih =>
+    obtain ⟨w, hw⟩ := ih
+    obtain ⟨v, hc, hv⟩ := step w c
+    refine ⟨v, ?_⟩
+    intro d hd
+    rcases List.mem_cons.mp hd with h | h
+    · subst d
+      exact hc
+    · exact hv d (hw d h)
+
+#print axioms finite_witness_accumulation
+
+end InverseGalois

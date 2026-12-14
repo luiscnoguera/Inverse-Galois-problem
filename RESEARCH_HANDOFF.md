@@ -39,3 +39,6 @@ Read research/ROUND-06.md and experiments/round06.py. Actual LaMacchia spin obst
 
 ## Round 7 branch
 See research/ROUND-07.md. [m] annihilates normalized m-torsion Brauer classes on elliptic curves; [m²] kills normalized degree-two finite-coefficient etale classes on abelian varieties by Hochschild–Serre filtration. Perfect central lifts and weak Hilbert property yield simultaneous arithmetic specializations under explicit hypotheses. New exact LaMacchia b* computed via osculation; group PSL2(7) and independent dihedral quotient certified by arithmetic, spin lift existential at this new b. Even multiplier cannot descend through this specific quartic involution. Known universal bridge: finite Frobenius witnesses on SL_N/G, missing very weak approximation. No IGP proof. Round 6 arithmetic green, Lean recursion error; corrected with modular squaring attempt, audit pending.
+
+## Round 8
+One equivalent open target: cyclic-witness fusion on attainable conjugacy-class signatures. See ROUND-08.md for both directions, commuting/inner-action cases and the S3/V4 counterexamples to naive gluing and order-only signatures. Round 7 CI green (49395994938); new Lean lemma proves finite accumulation conditional on fusion, not the arithmetic lemma. Main untouched.
