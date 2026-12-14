@@ -534,3 +534,32 @@ example : (60 : ℕ)*2^5=1920 := by decide
 #print axioms a5_reciprocity_signs
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Elementary kernel-intersection step in the pullback theorem.
+theorem paired_map_injective
+    {E G D : Type*} [Group E] [Group G] [Group D]
+    (f : E →* G) (g : E →* D)
+    (h : ∀ e : E, f e = 1 → g e = 1 → e = 1) :
+    Function.Injective (fun e => (f e, g e)) := by
+  intro a b hab
+  have hf : f a = f b := congrArg Prod.fst hab
+  have hg : g a = g b := congrArg Prod.snd hab
+  have hk : a * b⁻¹ = 1 := h _
+    (by rw [map_mul, map_inv, hf, mul_inv_cancel])
+    (by rw [map_mul, map_inv, hg, mul_inv_cancel])
+  calc
+    a = (a * b⁻¹) * b := by simp [mul_assoc]
+    _ = b := by rw [hk, one_mul]
+
+theorem coprime_tower_orders :
+    (1920 : ℕ)*5^9=3750000000 ∧
+    1920*5^12=468750000000 := by norm_num
+
+example : (3 : ℕ)*1024=3072 ∧ 1024=16*64 := by decide
+
+#print axioms paired_map_injective
+#print axioms coprime_tower_orders
+
+end InverseGalois

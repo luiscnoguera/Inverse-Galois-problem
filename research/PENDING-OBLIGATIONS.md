@@ -25,3 +25,6 @@ This is a dependency register, not a percentage of a proof. Earlier 19 objective
 | C6 | IN PROGRESS | Research notes maintained; no complete general proof manuscript. |
 
 Immediate concrete next task: compute relation factors a,b for the explicit c and an explicit degree-1920 upper field; then investigate whether the chosen upper field permits the next binary Frattini layer. Keep general binary selection and arbitrary simple interpolation clearly marked open.
+
+## Round 19 update
+A3/A6: exact equivalence of all finite p-Frattini problems under a normal prime-to-p quotient kernel; the first elementary binary lift of every odd-order enlargement of the fixed A5 field is now solved, preserving the prescribed enlargement. This includes all G_n=SL2(Z/5^n)/±I, without solving arbitrary binary depth. A3/A5: norm-only criterion extended to cyclic, elementary abelian and dihedral Sylow 2-subgroups with cyclic local Sylow 2-subgroups; S5 norm -1 itself still unverified. B3/B5: conditional fusion of mutually disjoint norm-compatible A5 fields with locally cyclic compositum. A2 still lacks explicit a,b. No additional complete ID or general IGP proof. See ROUND-19.md.
