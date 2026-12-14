@@ -1,0 +1,27 @@
+# Pending obligations — updated after Round 18
+
+This is a dependency register, not a percentage of a proof. Earlier 19 objectives are retained.
+
+| ID | Status | Exact scope / remaining task |
+|---|---|---|
+| A1 | PROVED | Universal elementary binary A5 Frattini lift over the fixed q=13613 field; existence, exact group 1920. Round 18 sections 1–3, 5. |
+| A2 | PARTIAL | Explicit c=A/B with norm -1 certified by rational intervals; relation factors a,b exist, not computed. |
+| A3 | OPEN GENERAL | Norm-only criterion for locally cyclic fields with cyclic-generated H3; full first-layer selection for this A5. Arbitrary quotient selection not proved. |
+| A4 | OPEN GENERAL | Odd kernels over compatible quotients, Round 16; no universal selection. |
+| A5 | PARTIAL | Actual A5 universal binary obstruction zero, even though Sha² is nonzero. General binary case open. |
+| A6 | PARTIAL | Odd-over-elementary-binary mixed kernels over fixed A5, all finite odd-depth lifts. Arbitrary binary depth open. |
+| A7 | OPEN | Cannot exclude all abelian Frattini minimal counterexamples. |
+| B1 | PARTIAL | Twisted A5^r interpolation from published retract-rationality theorem; arbitrary S open. |
+| B2 | PARTIAL | Full local weak-lift interpolation for A5^r and previously covered families under their conditions. Arbitrary outer actions on arbitrary simples open. |
+| B3 | PARTIAL | Independent A5 lifts preserving extra fields and earlier regular families. No general infinitude theorem. |
+| B4 | PARTIAL | Br trivial for simple products (Round 16), retract rationality for A5^r by Boughattas–Neftin. No general approximation theorem. |
+| B5 | PARTIAL | Arbitrary A5^r over every realized quotient; other covered families as recorded; arbitrary S not proved. |
+| B6 | OPEN | Arbitrary simple minimal normal kernels not eliminated. |
+| C1 | OPEN | Universal recovery theorem not established. |
+| C2 | OPEN | General fusion lemma equivalent to IGP, not proved. |
+| C3 | OPEN | No contradiction to every possible minimal counterexample. |
+| C4 | IN PROGRESS | New arguments and finite certificates reviewed internally; external independent review still required. |
+| C5 | PARTIAL | Lean algebraic identities only, not global class-field theory or full Galois proofs. |
+| C6 | IN PROGRESS | Research notes maintained; no complete general proof manuscript. |
+
+Immediate concrete next task: compute relation factors a,b for the explicit c and an explicit degree-1920 upper field; then investigate whether the chosen upper field permits the next binary Frattini layer. Keep general binary selection and arbitrary simple interpolation clearly marked open.

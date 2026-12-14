@@ -508,3 +508,29 @@ theorem relation_group_orders :
 #print axioms relation_group_orders
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Finite algebraic detector for H^4(C2^2,Z) after the external Kunneth theorem.
+theorem quadratic_three_lines
+    {F : Type*} [Field F] (a b c : F)
+    (h1 : a = 0) (h2 : c = 0) (h3 : a+b+c=0) : a=0 ∧ b=0 ∧ c=0 := by
+  subst a
+  subst c
+  simp_all
+
+theorem a5_exact_norm_ratio :
+    ((334 : ℚ)/(-334))^5 = -1 := by norm_num
+
+theorem a5_reciprocity_signs :
+    (13613 : ℕ)%8=5 ∧
+    (13613 : ℕ)%4=1 ∧
+    ((-1 : ℤ)*(-1))=1 := by norm_num
+
+example : (60 : ℕ)*2^5=1920 := by decide
+
+#print axioms quadratic_three_lines
+#print axioms a5_exact_norm_ratio
+#print axioms a5_reciprocity_signs
+
+end InverseGalois
