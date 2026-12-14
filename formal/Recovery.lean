@@ -481,3 +481,30 @@ theorem congruence_tower_order :
 #print axioms congruence_tower_order
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Algebraic certificate for the relative norm (not a Galois-field proof).
+theorem norm_positive_polynomial (r : ℚ) :
+    (2+r/8)^2-229/64-(1+r)/2=(r^2-5)/64 := by ring
+
+theorem norm_negative_polynomial (r : ℚ) :
+    r^2-2*((1+r)/2)^2-(2-r)=(r^2-5)/2 := by ring
+
+theorem binary_relation_cleared (s r : ℚ) :
+    (16+s+r)^2*(719-45*s+285*r-19*s*r)*(2+s+5*r)
+      -64*(719+45*s+285*r+19*s*r)*(2+s-5*r)
+    =(-209*r^3-133*r^2*s-2224*r^2-19*r*s^2-676*r*s-5744*r
+       -45*s^2-811*s-3139)*(s^2-229)
+     +(-95*r^2*s+1425*r^2-168*r*s+1904*r+6091*s+88547)*(r^2-5) := by
+  ring
+
+theorem relation_group_orders :
+    (4 : ℕ)*2^5=128 ∧ 60*2^5=1920 ∧ 120*4^4=30720 := by norm_num
+
+#print axioms norm_positive_polynomial
+#print axioms norm_negative_polynomial
+#print axioms binary_relation_cleared
+#print axioms relation_group_orders
+
+end InverseGalois
