@@ -179,3 +179,33 @@ theorem elliptic_short_coordinate (x : ℚ) :
 #print axioms elliptic_short_coordinate
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Exact arithmetic of the LaMacchia elliptic twist, not the rank theorem.
+theorem lamacchia_twist_value :
+    (27 : ℤ) + 9258408 - 8719702096 = -8710443661 := by norm_num
+
+theorem lamacchia_doubling_x :
+    (8701185199 / 2 : ℚ)^2 -
+      (-80644841274551688) - 2 * (-235181978847) =
+        76033205113850707129 / 4 := by norm_num
+
+theorem lamacchia_short_x :
+    9 * (76033205113850707129 / 4 : ℚ) +
+      3 * (-80644841274551688) =
+        683331107929361743905 / 4 := by norm_num
+
+-- Distinct finite-field square tests for the two residues.
+example : (29 : ZMod 89)^44 = -1 := by decide
+example : (45 : ZMod 89)^44 = 1 := by decide
+example : (39 : ZMod 41)^20 = 1 := by decide
+example : (17 : ZMod 41)^20 = -1 := by decide
+example : (1652 : ZMod 2699)^1349 = -1 := by decide
+example : (168 : Nat)*4=672 ∧ 336*8=2688 := by decide
+
+#print axioms lamacchia_twist_value
+#print axioms lamacchia_doubling_x
+#print axioms lamacchia_short_x
+
+end InverseGalois
