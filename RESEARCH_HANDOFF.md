@@ -20,3 +20,9 @@ Author/project: Luis Noguera. Use main as source of state; preserve attribution.
 - Read ROUND-03.md. The simultaneous compression requires common rational zero and support <=3 rational points (or extra residues killed by residue-field squareclasses). Perfectness may be replaced by disjointness from the auxiliary V4 cover.
 - Nonabelian private-branch proof only supplies permutation actions and the specified centerless stabilizer criterion. It does not solve arbitrary outer actions.
 - Next: target a concrete open group by using a known almost-simple realization, checking stabilizer outer actions and actual arithmetic descent. Do not count known wreath closure as a new open-case solution.
+
+## Round 4 checkpoint
+- Round 3 CI passed (49386216240).
+- ROUND-04.md treats arbitrary outer actions for A_n (n!=6) and selected PSL2(p), with the prescribed stabilizer quadratic subfield. Rational fixed points of the involution on the auxiliary quotient are required.
+- Explicit order-14400 polynomial and factorization checks. No claim of a previously unknown Galois group.
+- Next: identify a regular Aut(S)-cover with a cyclic outer quotient of order >2 and a rational equivariant parameter; or derive an obstruction to the needed parameter. Audit and formalize the private-fiber lemma. Do not assert general IGP closure.

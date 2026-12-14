@@ -98,3 +98,42 @@ example : (0 : ℤ)^2 - 2*1^2 = -2 := by norm_num
 #print axioms three_point_identity
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Two homomorphisms with trivial intersection of kernels determine an element.
+theorem joint_injective_of_trivial_common_kernel
+    {E A H : Type*} [Group E] [Group A] [Group H]
+    (conj : E →* A) (pi : E →* H)
+    (hk : ∀ e : E, conj e = 1 → pi e = 1 → e = 1) :
+    Function.Injective (fun e : E => (conj e, pi e)) := by
+  intro x y h
+  have ha : conj x = conj y := congrArg Prod.fst h
+  have hp : pi x = pi y := congrArg Prod.snd h
+  have h1 : conj (x * y⁻¹) = 1 := by rw [map_mul, map_inv, ha, mul_inv_cancel]
+  have h2 : pi (x * y⁻¹) = 1 := by rw [map_mul, map_inv, hp, mul_inv_cancel]
+  have he := hk (x * y⁻¹) h1 h2
+  calc
+    x = (x * y⁻¹) * y := by group
+    _ = y := by rw [he, one_mul]
+
+-- Scalar trace/determinant certificate for AC with A = [a,b;c,-a],
+-- C = [1,1;0,1]: tr(AC)=c, det(AC)=det(A).
+theorem trace_det_unipotent_product (a b c : ℚ) :
+    a + (c-a) = c ∧ a*(c-a)-c*(a+b) = -a^2-b*c := by
+  constructor <;> ring
+
+-- Explicit arithmetic discriminant parameter identities (formal polynomial level).
+theorem odd_sign_parameter (a w e : ℚ) (he : e^2 = 1) :
+    e*(a-(a-e*w^2)) = w^2 := by
+  calc
+    e*(a-(a-e*w^2)) = e^2*w^2 := by ring
+    _ = w^2 := by rw [he, one_mul]
+
+example : (60 : Nat)^2 * 4 = 14400 := by decide
+
+#print axioms joint_injective_of_trivial_common_kernel
+#print axioms trace_det_unipotent_product
+#print axioms odd_sign_parameter
+
+end InverseGalois

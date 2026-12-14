@@ -49,3 +49,46 @@ for n in [9,10]:
     assert s.expand(s.discriminant(f,x)-(-1)**(n*(n-1)//2)*t**(n-1)*(n**n-(n-1)**(n-1)*t))==0
 assert 60**6==46656000000
 print("Round 3 symbolic identities passed.")
+
+# Round 4: finite projective permutation certificates and exact quintic factors.
+def projective_perm(p,a,b,c,d):
+    def image(j):
+        if j==p:
+            return p if c%p==0 else a*pow(c,-1,p)%p
+        den=(c*j+d)%p
+        return p if den==0 else (a*j+b)*pow(den,-1,p)%p
+    return Permutation([image(j) for j in range(p+1)])
+for p in [5,7,11,13,17,19,29,31,41]:
+    k,m=(2,4) if p%8 in [3,5] else (3,6)
+    assert s.legendre_symbol(k,p)==-1
+    A=projective_perm(p,0,-1,k,0)
+    C0=projective_perm(p,1,1,0,1)
+    assert A.order()==2 and C0.order()==p and (A*C0).order()==m
+    assert PermutationGroup(A,C0).order()==p*(p*p-1)
+    print("PGL2 triple",p,k,m,p*(p*p-1))
+a=s.Rational(3125,256)
+for n in [5,6,7,8,9,10,11,12]:
+    eps=(-1)**(n*(n-1)//2); C=(n-1)**(n-1)
+    if n%2:
+        T=s.Rational(n**n,C)-eps*u**2
+        assert s.cancel(eps*(s.Rational(n**n,C)-T)-u**2)==0
+    else:
+        T=n**n/(C+eps*u**2)
+        assert s.cancel(eps*(n**n/T-C)-u**2)==0
+z=s.symbols("z")
+P=(z*z-1)*(2+z)**2-a
+Q=(z*z-1)*(2-z)**2-a
+assert s.gcd(P,Q)==1 and s.discriminant(P,z)!=0 and s.discriminant(Q,z)!=0
+assert all(f.subs(z,j)!=0 for f in [P,Q] for j in [0,1,-1,2,-2])
+for q,r,expected in [(23,7,[(5,),(1,2,2)]),(47,12,[(1,2,2),(5,)]),(97,10,[(5,),(1,1,3)]),(167,62,[(1,1,3),(5,)])]:
+    assert s.isprime(q) and r*r%q==3 and s.legendre_symbol(2,q)==1
+    types=[]
+    for sign in [-1,1]:
+        T=(-459*pow(256,-1,q)+sign*8*r)%q
+        fs=s.factor_list(s.Poly(x**5-T*x+T,x,modulus=q))[1]
+        assert all(mult==1 for _,mult in fs)
+        types.append(tuple(sorted(f.degree() for f,_ in fs)))
+    assert types==expected
+    print("order 14400 certificate:",q,r,types)
+assert 60**2*4==14400
+print("Round 4 checks passed.")
