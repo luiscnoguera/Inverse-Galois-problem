@@ -563,3 +563,28 @@ example : (3 : ℕ)*1024=3072 ∧ 1024=16*64 := by decide
 #print axioms coprime_tower_orders
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Arithmetic checks for the local capacity obstruction, not a
+-- formalization of Shapiro or local class field theory.
+theorem a5_tame_capacity :
+    (13613 : ℕ)-1 = 4*3403 ∧ (13613-1)%8=4 := by norm_num
+
+theorem s5_tame_capacity :
+    (38569 : ℕ)-1 = 8*4821 ∧ (38569-1)%16=8 := by norm_num
+
+theorem signed_coset_model_sizes :
+    (60 : ℕ)*2^5=1920 ∧ 60*4^5=61440 ∧
+    15*2^5=480 ∧ 15*4^5=15360 := by norm_num
+
+theorem odd_coordinate_tame_obstruction :
+    ∀ a : ZMod 8, (a=1 ∨ a=3 ∨ a=5 ∨ a=7) → (13613 : ZMod 8)*a ≠ a := by
+  decide
+
+#print axioms a5_tame_capacity
+#print axioms s5_tame_capacity
+#print axioms signed_coset_model_sizes
+#print axioms odd_coordinate_tame_obstruction
+
+end InverseGalois
