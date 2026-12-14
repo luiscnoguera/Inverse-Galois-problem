@@ -42,3 +42,6 @@ See research/ROUND-07.md. [m] annihilates normalized m-torsion Brauer classes on
 
 ## Round 8
 One equivalent open target: cyclic-witness fusion on attainable conjugacy-class signatures. See ROUND-08.md for both directions, commuting/inner-action cases and the S3/V4 counterexamples to naive gluing and order-only signatures. Round 7 CI green (49395994938); new Lean lemma proves finite accumulation conditional on fusion, not the arithmetic lemma. Main untouched.
+
+## Round 9
+Prime-power fusion is equivalent to IGP by Fein–Kantor–Schacher; normal nilpotent absorption is proven via a split embedding theorem. Actual cubic outer auxiliary cover for PSL2(8) located (Matzat/Mueller); identify exact cubic quotient by a constant twist and a Frobenius test. Explicit specialization t=6376/27 with prescribed Q(zeta_7)^+ and exact group 1512; general arbitrary cyclic cubic and S^r extensions over any realized quotient by independent parameters. See ROUND-09.md and experiment script. No general IGP proof or novelty claim. Round 8 CI green; Round 9 Lean pending.

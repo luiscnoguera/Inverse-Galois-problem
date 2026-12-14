@@ -304,3 +304,31 @@ theorem finite_witness_accumulation
 #print axioms finite_witness_accumulation
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Multiplication-map identity for a semidirect supplement with conjugation action.
+theorem conjugation_supplement_mul {G : Type*} [Group G]
+    (n1 n2 h1 h2 : G) :
+    (n1*h1)*(n2*h2) = (n1*(h1*n2*h1⁻¹))*(h1*h2) := by
+  group
+
+-- Exact algebraic identity of the auxiliary cubic polynomial's branch divisor.
+theorem cubic_twist_branch_identity (h : ℚ) :
+    81 - 27*(3-h) + 9*(3-h)^2 = 9*(h^2-3*h+9) := by
+  ring
+
+-- The integral specialization parameter and its normalized cubic quotient.
+theorem cubic_parameter_seven :
+    (3/2 : ℚ) + (81/16384)*(6376/27+1112/3) = 9/2 ∧
+    (3 : ℚ) - 9/(9/2) = 1 := by
+  norm_num
+
+example : (504 : Nat)*3=1512 := by decide
+example : Nat.lcm (Nat.lcm 7 9) 2 = 126 := by decide
+
+#print axioms conjugation_supplement_mul
+#print axioms cubic_twist_branch_identity
+#print axioms cubic_parameter_seven
+
+end InverseGalois

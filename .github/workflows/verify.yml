@@ -15,6 +15,7 @@ jobs:
       - run: python experiments/round06.py
       - run: python experiments/round07.py
       - run: python experiments/round08.py
+      - run: python experiments/round09.py
   lean:
     runs-on: ubuntu-latest
     steps:
