@@ -137,3 +137,45 @@ example : (60 : Nat)^2 * 4 = 14400 := by decide
 #print axioms odd_sign_parameter
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- A quotient map cannot lift an involution if all its preimages have nontrivial square.
+theorem no_lift_of_involution
+    {G E H : Type*} [Group G] [Group E] [Group H]
+    (alpha : G →* H) (pi : E →* H) (g : G)
+    (hg : g * g = 1)
+    (hbad : ∀ e : E, pi e = alpha g → e * e ≠ 1) :
+    ¬ ∃ beta : G →* E, pi.comp beta = alpha := by
+  rintro ⟨beta, hb⟩
+  have hq := congrArg (fun f : G →* H => f g) hb
+  change pi (beta g) = alpha g at hq
+  apply hbad (beta g) hq
+  rw [← map_mul, hg, map_one]
+
+-- Homogeneous form of the cyclic cubic parameter map w ↦ (w-1)/w.
+def cubicMobius (v : ℚ × ℚ) : ℚ × ℚ := (v.1-v.2,v.1)
+
+theorem cubicMobius_three (a b : ℚ) :
+    cubicMobius (cubicMobius (cubicMobius (a,b))) = (-a,-b) := by
+  apply Prod.ext <;> simp [cubicMobius] <;> ring
+
+-- Numerical certificate for the point and its double on the four-point curve.
+theorem elliptic_four_point_witness :
+    (-4 : ℚ)^2 = (-4)*(-4+2)*(-4+6) ∧
+    (3*(-4 : ℚ)^2+16*(-4)+12)/(2*(-4)) = 1/2 ∧
+    (1/2 : ℚ)^2-8-2*(-4) = 1/4 ∧
+    (1/2 : ℚ)*(-4-1/4)-(-4) = 15/8 ∧
+    (9 : ℚ)*(1/4)+24 = 105/4 := by
+  norm_num
+
+theorem elliptic_short_coordinate (x : ℚ) :
+    (9*x+24)^3-756*(9*x+24)+4320 = 729*x*(x+2)*(x+6) := by
+  ring
+
+#print axioms no_lift_of_involution
+#print axioms cubicMobius_three
+#print axioms elliptic_four_point_witness
+#print axioms elliptic_short_coordinate
+
+end InverseGalois

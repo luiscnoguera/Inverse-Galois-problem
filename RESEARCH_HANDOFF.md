@@ -26,3 +26,10 @@ Author/project: Luis Noguera. Use main as source of state; preserve attribution.
 - ROUND-04.md treats arbitrary outer actions for A_n (n!=6) and selected PSL2(p), with the prescribed stabilizer quadratic subfield. Rational fixed points of the involution on the auxiliary quotient are required.
 - Explicit order-14400 polynomial and factorization checks. No claim of a previously unknown Galois group.
 - Next: identify a regular Aut(S)-cover with a cyclic outer quotient of order >2 and a rational equivariant parameter; or derive an obstruction to the needed parameter. Audit and formalize the private-fiber lemma. Do not assert general IGP closure.
+
+## Round 5 checkpoint
+- Round 4 CI passed (49387385945).
+- ROUND-05.md: elliptic transfer yields arithmetic realizations, conditional on support <=4, positive rank and one common zero specialization. It is not a regular one-variable theorem. Rank certificate explicit; the example Brauer classes are not identified with a concrete H-cover.
+- Counterexample: regular A5 sign-field trinomial, more generally n=5,7 mod 8, has nonzero constant spin obstruction; all rational parameter changes fail. This is a counterexample to the transformation, not IGP.
+- Rational twists plus Weil restriction give independent parameters for arbitrary outer actions under a suitable rational quotient and split twist. Odd-order twists split; cyclic cubic formula explicit. No qualifying C3 almost-simple cover independently verified in this round.
+- Next: find actual almost-simple cover with rational outer quotient or higher-dimensional rational twisted parameter, and an actual H-cover satisfying the elliptic transfer hypotheses. Do not merely repeat known existence statements. Formal scope still elementary algebra, not arithmetic geometry.

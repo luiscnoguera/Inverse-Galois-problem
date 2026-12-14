@@ -92,3 +92,31 @@ for q,r,expected in [(23,7,[(5,),(1,2,2)]),(47,12,[(1,2,2),(5,)]),(97,10,[(5,),(
     print("order 14400 certificate:",q,r,types)
 assert 60**2*4==14400
 print("Round 4 checks passed.")
+
+# Round 5: exact rank witness, spin-obstruction parity and cubic parameter.
+from fractions import Fraction as Fr
+px,py=Fr(-4),Fr(-4)
+assert py**2==px*(px+2)*(px+6)
+slope=(3*px**2+16*px+12)/(2*py)
+xx=slope**2-8-2*px
+yy=slope*(px-xx)-py
+assert (xx,yy)==(Fr(1,4),Fr(15,8))
+assert yy**2==xx*(xx+2)*(xx+6)
+assert 9*xx+24==Fr(105,4)
+assert s.expand((9*x+24)**3-756*(9*x+24)+4320-729*x*(x+2)*(x+6))==0
+assert s.discriminant(x*(x+2)*(x+6),x)==2304
+for n in range(5,100,2):
+    r=(n-1)//2 if n%4==1 else (n-3)//2
+    assert r%2==0 and ((r%4==2)==(n%8 in [5,7]))
+a5=s.Rational(3125,256)-u*u
+assert s.expand(s.discriminant(x**5-a5*x+a5,x)-(u*a5**2*16)**2)==0
+w,h=s.symbols("w h")
+orbit=[w,(w-1)/w,1/(1-w)]
+hh=s.cancel(sum(orbit))
+assert s.cancel(hh-(w**3-3*w+1)/(w*(w-1)))==0
+assert s.cancel(s.prod(orbit)+1)==0
+assert s.cancel(sum(orbit[i]*orbit[j] for i in range(3) for j in range(i+1,3))-hh+3)==0
+f=x**3-h*x**2+(h-3)*x+1
+assert s.expand(s.discriminant(f,x)-(h*h-3*h+9)**2)==0
+assert s.Poly(f.subs(h,1),x).is_irreducible
+print("Round 5 arithmetic and transformation identities passed.")
