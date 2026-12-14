@@ -460,3 +460,24 @@ example : (729 : ℕ)^2*12=6377292 := by decide
 #print axioms relative_constant_discriminant
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Finite tame-relation obstruction for an odd-exponent generator of C8.
+theorem cyclic_eight_tame_obstruction :
+    ∀ a : ZMod 8, (a=1 ∨ a=3 ∨ a=5 ∨ a=7) → 5*a ≠ a := by
+  decide
+
+theorem real_quartic_norm (s : ℚ) (hs : s^2 = 5) :
+    (5+s)*(5-s)/4 = 5 := by
+  nlinarith [hs]
+
+theorem congruence_tower_order :
+    (120 : ℕ)*5^9=234375000 ∧ 120*5^12=29296875000 := by
+  norm_num
+
+#print axioms cyclic_eight_tame_obstruction
+#print axioms real_quartic_norm
+#print axioms congruence_tower_order
+
+end InverseGalois
