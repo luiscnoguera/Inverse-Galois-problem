@@ -648,3 +648,17 @@ theorem wedge_independent_pair :
 #print axioms wedge_independent_pair
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Only elementary residue/order arithmetic for the descent counterexample.
+theorem descent_counterexample_orders :
+    (8 : ℕ)*3*2=48 ∧ 8*32=256 ∧ Nat.Coprime 3 8 := by decide
+
+theorem cubic_frobenius_residue :
+    (3 : ZMod 7)^3 = -1 ∧ (3 : ZMod 7) ≠ 1 ∧ (3 : ZMod 7) ≠ -1 := by decide
+
+#print axioms descent_counterexample_orders
+#print axioms cubic_frobenius_residue
+
+end InverseGalois
