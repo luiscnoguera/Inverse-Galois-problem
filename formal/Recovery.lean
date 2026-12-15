@@ -593,6 +593,8 @@ namespace InverseGalois
 
 -- Finite arithmetic checks only; the local-global theorem uses classical
 -- Tate duality and is not formalized by these lemmas.
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 2000000 in
 theorem depth_model_residues :
     (19 : ZMod 37)^12 = 10 ∧
     (37 : ZMod 19)^6 = 1 ∧
@@ -611,5 +613,20 @@ theorem odd_depth_prime_divisibility :
 #print axioms depth_model_residues
 #print axioms dyadic_norm_mod_four
 #print axioms odd_depth_prime_divisibility
+
+end InverseGalois
+
+namespace InverseGalois
+
+-- These certify only the parity and sign arithmetic of the local spin computation.
+theorem spin_depth_parities :
+    (19 : ℤ)-25 = -6 ∧ (14 : ℤ)-15 = -1 ∧
+    (-6 : ℤ) % 2 = 0 ∧ (-1 : ℤ) % 2 = 1 := by norm_num
+
+theorem spin_norm_sign_products :
+    (-1 : ℤ)*1 = -1 ∧ (-1 : ℤ)*(-1) = 1 := by norm_num
+
+#print axioms spin_depth_parities
+#print axioms spin_norm_sign_products
 
 end InverseGalois
