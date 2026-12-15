@@ -1054,3 +1054,34 @@ theorem explicit_mixed_repair_numeric :
 #print axioms explicit_mixed_repair_numeric
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Polynomial core of the associative projective Cartan coordinate law.
+-- The actual law divides the displayed numerators by unit denominators.
+theorem projective_cartan_associativity_numerators
+    {R : Type*} [CommRing R] (d x y z : R) :
+    x+y+z*(1+d*x*y)=y+z+x*(1+d*y*z) ∧
+    1+d*x*y+d*(x+y)*z=1+d*y*z+d*x*(y+z) := by
+  constructor <;> ring
+
+theorem projective_cartan_nonabelian_kernel_checks :
+    (1+5*5+5^4 : ℕ)%125=26 ∧
+    (1-25 : ℤ)%125=101 ∧
+    (5^3 : ℕ)%125=0 ∧
+    (26 : ℕ) ≠ 101 := by norm_num
+
+theorem nonabelian_mixed_extension_order :
+    (7200 : ℕ)*5^21=3433227539062500000 := by norm_num
+
+theorem fixed_parameter_pole_check :
+    (64*31^5 : ℕ)%31^5=0 ∧
+    (64*31^5 : ℕ)%31^6≠0 ∧
+    (64*31^5+16 : ℕ)%31=16 := by norm_num
+
+#print axioms projective_cartan_associativity_numerators
+#print axioms projective_cartan_nonabelian_kernel_checks
+#print axioms nonabelian_mixed_extension_order
+#print axioms fixed_parameter_pole_check
+
+end InverseGalois

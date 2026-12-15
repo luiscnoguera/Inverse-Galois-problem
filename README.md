@@ -65,3 +65,6 @@ The initial four Lean lemmas and six finite examples compiled successfully at [7
 
 
 - [Round 42: inertia suppression and simultaneous defining-characteristic Frattini recovery](research/ROUND-42.md).
+
+
+- [Round 43: arbitrary finite p-kernels and finite-depth modular reselection](research/ROUND-43.md).
