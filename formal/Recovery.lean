@@ -679,3 +679,20 @@ theorem nondecomposable_quotient_order :
 #print axioms nondecomposable_quotient_order
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Arithmetic checks only: no formalization of the depth or class-field theorems.
+theorem multiprime_model_arithmetic :
+    (12433 : ℕ) - 1 = 16 * 777 ∧
+    (19751 : ℕ) - 1 = 125 * 158 ∧
+    (10267 : ℕ) - 1 = 3 * 3422 ∧
+    (60 : ℕ) * 2 * 5 = 600 := by norm_num
+
+theorem weighted_depth_bound_example :
+    (2 : ℕ) + 2 - 1 = 3 ∧ (5 : ℕ)^2 = 25 := by norm_num
+
+#print axioms multiprime_model_arithmetic
+#print axioms weighted_depth_bound_example
+
+end InverseGalois
