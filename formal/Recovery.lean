@@ -696,3 +696,18 @@ theorem weighted_depth_bound_example :
 #print axioms weighted_depth_bound_example
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Arithmetic only. The M23 regular realization and specialization argument are external.
+theorem m23_private_prime_arithmetic :
+    (17 : ℕ)^2 % 41 = 2 ∧ (1+17)%41=18 ∧
+    (1+41-17)%41=25 := by norm_num
+
+theorem m23_wreath_order :
+    (2 : ℕ)*10200960^2=208119169843200 := by norm_num
+
+#print axioms m23_private_prime_arithmetic
+#print axioms m23_wreath_order
+
+end InverseGalois
