@@ -68,3 +68,6 @@ The initial four Lean lemmas and six finite examples compiled successfully at [7
 
 
 - [Round 43: arbitrary finite p-kernels and finite-depth modular reselection](research/ROUND-43.md).
+
+
+- [Round 44: mixed-prime soluble kernels and alternating/Mathieu recovery](research/ROUND-44.md).

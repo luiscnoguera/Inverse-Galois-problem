@@ -1085,3 +1085,38 @@ theorem fixed_parameter_pole_check :
 #print axioms fixed_parameter_pole_check
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Ramification over the elliptic j-value 1728 in X0(2).
+theorem x02_j_branch_identity (t : ℚ) :
+    (t+16)^3-1728*t=(t-8)^2*(t+64) := by ring
+
+-- The normalized cusp coordinate for the Tate period.
+theorem x02_tate_normalization (w : ℚ) :
+    (4096*w+16)^3=4096*(1+256*w)^3 := by ring
+
+-- Numerator identity for the quadratic-conjugate power map.
+theorem quadratic_pair_power_numerator
+    {R : Type*} [CommRing R] (a x y : R) :
+    (a*(x-y))^2-a^2*(x+y)^2= -4*a^2*x*y := by ring
+
+theorem mathieu_anchor_order :
+    (2688 : ℕ)=2^7*3*7 ∧ 2688%5≠0 ∧ 2688%11≠0 ∧ 2688%23≠0 := by norm_num
+
+theorem mixed_soluble_kernel_arithmetic :
+    (2 : ℕ)^3%7=1 ∧ 2%7≠1 ∧
+    (7200 : ℕ)*5^9*21=295312500000 ∧
+    (10200960 : ℕ)*5*11*23=12904214400 := by norm_num
+
+theorem fermat_prime_torsion_orders :
+    (5 : ℕ)-1=2^2 ∧ 17-1=2^4 ∧ 257-1=2^8 ∧ 65537-1=2^16 := by norm_num
+
+#print axioms x02_j_branch_identity
+#print axioms x02_tate_normalization
+#print axioms quadratic_pair_power_numerator
+#print axioms mathieu_anchor_order
+#print axioms mixed_soluble_kernel_arithmetic
+#print axioms fermat_prime_torsion_orders
+
+end InverseGalois
