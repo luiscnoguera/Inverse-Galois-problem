@@ -1000,3 +1000,57 @@ theorem two_coordinate_character_det
 #print axioms two_coordinate_character_det
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Abstract restriction-corestriction core, including p-primary exponent rings
+-- when the index is represented by a unit. No Galois cohomology is axiomatized here.
+theorem zero_of_unit_transfer
+    {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    [AddCommGroup N] (res : M →+ N) (cor : N →+ M)
+    (d : R) (hd : IsUnit d)
+    (h : ∀ x : M, cor (res x) = d • x)
+    (x : M) (hx : res x = 0) : x = 0 := by
+  have hs : d • x = 0 := by
+    rw [← h x, hx, map_zero]
+  obtain ⟨u, rfl⟩ := hd
+  calc
+    x = (1 : R) • x := (one_smul R x).symm
+    _ = ((↑(u⁻¹) : R) * (↑u : R)) • x := by simp
+    _ = (↑(u⁻¹) : R) • ((↑u : R) • x) := mul_smul _ _ _
+    _ = 0 := by rw [hs, smul_zero]
+
+-- Norm-one powers preserve the prescribed quadratic Fricke descent.
+theorem fricke_power_descent
+    {F : Type*} [CommRing F] (b z w : F)
+    (h : z*w=1) (n : ℕ) :
+    (b*z^n)*(b*w^n)=b^2 := by
+  calc
+    (b*z^n)*(b*w^n)=b^2*(z*w)^n := by rw [mul_pow]; ring
+    _=b^2 := by simp [h]
+
+-- A geometric cusp generator of order dividing p is killed by p-fold base change.
+theorem cusp_power_annihilation
+    {G : Type*} [Group G] (g : G) (p n : ℕ)
+    (h : g^p=1) : g^(p*n)=1 := by
+  rw [pow_mul, h, one_pow]
+
+theorem fricke_cm_values :
+    (64 : ℕ)^2=2^12 ∧ 27^2=3^6 ∧ 7^2=7^2 ∧
+    (64+16)^3=64*8000 ∧
+    (27+27)*(27+3)^3=27*54000 ∧
+    (7^2+13*7+49)*(7^2+5*7+1)^3=7*16581375 := by norm_num
+
+theorem explicit_mixed_repair_numeric :
+    (243 : ℕ)>2*121 ∧ 30%5=0 ∧ 60%5=0 ∧
+    30%25≠0 ∧ 60%25≠0 ∧
+    (7 : ℕ)%5=2 ∧ 31%5=1 ∧ 61%5=1 ∧
+    (7200 : ℕ)*5^9=14062500000 := by norm_num
+
+#print axioms zero_of_unit_transfer
+#print axioms fricke_power_descent
+#print axioms cusp_power_annihilation
+#print axioms fricke_cm_values
+#print axioms explicit_mixed_repair_numeric
+
+end InverseGalois

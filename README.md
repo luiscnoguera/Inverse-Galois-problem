@@ -62,3 +62,6 @@ The initial four Lean lemmas and six finite examples compiled successfully at [7
 
 
 - [Round 41: one-factor irreducible Frattini classification and mixed arithmetic obstruction](research/ROUND-41.md).
+
+
+- [Round 42: inertia suppression and simultaneous defining-characteristic Frattini recovery](research/ROUND-42.md).
