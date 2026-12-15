@@ -821,3 +821,72 @@ theorem original_biquadratic_torsion_bound : Nat.gcd 8 20 = 4 := by decide
 #print axioms original_biquadratic_torsion_bound
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Abstract core of the two-step Hochschild--Serre filtration argument.
+-- The geometric cohomology hypotheses are proved mathematically in ROUND-39.md.
+theorem two_step_normalized_annihilation
+    {M B : Type*} [AddCommGroup M] [AddCommGroup B]
+    (f : M →+ M) (ev : M →+ B) (s : B →+ M)
+    (F₁ : AddSubgroup M)
+    (hsec : ∀ b : B, ev (s b) = b)
+    (hfix : ∀ b : B, f (s b) = s b)
+    (hev : ∀ x : M, ev (f x) = ev x)
+    (h₁ : ∀ x : M, ev x = 0 → f x ∈ F₁)
+    (h₂ : ∀ x : M, x ∈ F₁ → ev x = 0 → f x = 0)
+    (x : M) : f (f x) = s (ev x) := by
+  have hz : ev (x - s (ev x)) = 0 := by
+    rw [map_sub, hsec, sub_self]
+  have hm : f (x - s (ev x)) ∈ F₁ := h₁ _ hz
+  have hz' : ev (f (x - s (ev x))) = 0 := by
+    rw [hev, hz]
+  have hh := h₂ _ hm hz'
+  have hh' : f (f x) - s (ev x) = 0 := by
+    simpa only [map_sub, hfix] using hh
+  exact sub_eq_zero.mp hh'
+
+-- Algebraic part of recovering both coordinates from diagonal and anti-diagonal.
+theorem doubled_pair_from_diagonal_anti
+    {A : Type*} [AddCommGroup A] (H : AddSubgroup (A × A))
+    (hd : ∀ x : A, (x,x) ∈ H)
+    (ha : ∀ x : A, (x,-x) ∈ H)
+    (a b : A) : (a+a,b+b) ∈ H := by
+  have h := H.add_mem (hd (a+b)) (ha (a-b))
+  change (a+b+(a-b), a+b+ -(a-b)) ∈ H at h
+  have h₁ : a+b+(a-b)=a+a := by abel
+  have h₂ : a+b+ -(a-b)=b+b := by abel
+  rw [h₁,h₂] at h
+  exact h
+
+def dyadicForm (a b c d e f : Bool) : Bool :=
+  ((a && d) != (b && f)) != (c && e)
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 4000000 in
+theorem dyadic_no_isotropic_plane :
+    ∀ a b c d e f : Bool,
+      (a,b,c) ≠ (false,false,false) →
+      (d,e,f) ≠ (false,false,false) →
+      (a,b,c) ≠ (d,e,f) →
+      dyadicForm a b c a b c = true ∨
+      dyadicForm a b c d e f = true ∨
+      dyadicForm d e f d e f = true := by decide
+
+theorem ramified_quartic_norm :
+    (65 : ℤ)^2 - 16*65 = 65*7^2 ∧
+    (7/4 : ℚ)^2 + 1 = 65/16 := by norm_num
+
+theorem quadratic_rank_gain_point_identity :
+    (2041 : ℚ)*(49/32800)^2 =
+      (65/2624)*(1/4)*(1/4+62208/128125) ∧
+    (2041 : ℚ)*(734540625/8)^2 =
+      (14990625/4)*(14990625/4-4996875)*(14990625/4-7422987) := by norm_num
+
+#print axioms two_step_normalized_annihilation
+#print axioms doubled_pair_from_diagonal_anti
+#print axioms dyadic_no_isotropic_plane
+#print axioms ramified_quartic_norm
+#print axioms quadratic_rank_gain_point_identity
+
+end InverseGalois

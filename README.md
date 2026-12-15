@@ -5,7 +5,9 @@ Research project by **Luis Noguera** — GCE–PMAM / reduced witness calculus.
 Goal: construct finite Galois extensions of Q with prescribed group, and distinguish actual realizations, conditional lifting results and open obligations. The general inverse Galois problem remains open.
 
 
-## Consolidated results (rounds 1–38)
+## Consolidated results (rounds 1–39)
+
+- [Round 39: ramified obstruction removal and independent simple coordinates](research/ROUND-39.md).
 
 - [Round 38: arithmetic orbit recovery and finite power criterion](research/ROUND-38.md).
 
