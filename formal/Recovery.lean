@@ -648,3 +648,19 @@ theorem wedge_independent_pair :
 #print axioms wedge_independent_pair
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Arithmetic only, not a formalization of the Brauer-Manin recovery theorem.
+theorem higher_class_two_cover_sizes :
+    (60 : ℕ)*4^5*2^10=62914560 ∧
+    60*8^5*4^10=2061584302080 := by norm_num
+
+theorem swap_image_on_two_torsion :
+    ∀ a b : ZMod 4, (a = 0 ∨ a = 2) → (b = 0 ∨ b = 2) →
+      b-a = a-b := by decide
+
+#print axioms higher_class_two_cover_sizes
+#print axioms swap_image_on_two_torsion
+
+end InverseGalois
