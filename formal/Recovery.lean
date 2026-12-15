@@ -793,3 +793,17 @@ theorem hurwitz_genus_arithmetic :
 #print axioms hurwitz_genus_arithmetic
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Arithmetic of the explicit rank-positive quotient; not a proof of rank or degeneration.
+theorem hurwitz_explicit_quotient_arithmetic :
+    (45181 : ℕ)*157=7093417 ∧ 376957=7^4*157 ∧
+    3*331776=4*248832 ∧ 376957-331776=45181 := by norm_num
+
+theorem hurwitz_torsion_bound_arithmetic : Nat.gcd 16 12 = 4 := by decide
+
+#print axioms hurwitz_explicit_quotient_arithmetic
+#print axioms hurwitz_torsion_bound_arithmetic
+
+end InverseGalois
