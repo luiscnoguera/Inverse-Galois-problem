@@ -749,3 +749,19 @@ theorem s3_sign_discriminant :
 #print axioms s3_sign_discriminant
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Arithmetic checks for the Sylow interpolation example, not a formalization of global duality.
+theorem a6_sylow_witness_primes :
+    (3 : ℕ)^11 % 23 = 1 ∧ (41 : ℕ)^11 % 23 = 1 ∧
+    (23 : ℕ) % 4 = 3 ∧ (41 : ℕ) % 8 = 1 ∧
+    (3 : ℕ)^20 % 41 = 40 := by norm_num
+
+theorem a6_maximal_index_arithmetic :
+    (1440 : ℕ) = 10*144 ∧ 1440 = 36*40 ∧ 1440 = 45*32 := by norm_num
+
+#print axioms a6_sylow_witness_primes
+#print axioms a6_maximal_index_arithmetic
+
+end InverseGalois
