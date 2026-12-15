@@ -74,3 +74,6 @@ The initial four Lean lemmas and six finite examples compiled successfully at [7
 
 
 - [Round 45: binary cyclic detection and alternating cyclotomic-anchor families](research/ROUND-45.md).
+
+
+- [Round 46: eliminate natural-module obstruction and recover binary Witt extensions](research/ROUND-46.md).

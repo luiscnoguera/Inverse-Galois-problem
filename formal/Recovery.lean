@@ -1150,3 +1150,18 @@ theorem alternating_polynomial_degrees :
 #print axioms alternating_polynomial_degrees
 
 end InverseGalois
+
+namespace InverseGalois
+
+theorem inverse_additivity_ring_identity
+    {R : Type*} [CommRing R] (b c : R) :
+    b*(1+b)*(1+c)-b-(1+b)*(b*c-1)=b^2+b+1 := by ring
+
+theorem round46_group_orders :
+    (60 : ℕ)*168*5616=56609280 ∧
+    2*16^2*16*(16^2-1)=2088960 := by norm_num
+
+#print axioms inverse_additivity_ring_identity
+#print axioms round46_group_orders
+
+end InverseGalois
