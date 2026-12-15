@@ -86,3 +86,6 @@ The initial four Lean lemmas and six finite examples compiled successfully at [7
 
 
 - [Round 49: compatible binary and ternary A5 lifting, and outer conic obstruction](research/ROUND-49.md).
+
+
+- [Round 50: full graph-containing rational rigidity and odd-kernel lifting](research/ROUND-50.md).

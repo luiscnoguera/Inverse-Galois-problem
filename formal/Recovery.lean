@@ -1228,3 +1228,48 @@ theorem round49_outer_square :
 #print axioms round49_outer_square
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Algebraic core of the centralizer orbit certificate.
+theorem round50_centralizer_orbit_injective
+    {G : Type*} [Group G] (a b : G)
+    (h : ∀ g : G, g * a = a * g → g * b = b * g → g = 1)
+    (u v : G) (hu : u * a = a * u) (hv : v * a = a * v)
+    (heq : u * b * u⁻¹ = v * b * v⁻¹) : u = v := by
+  have hv' : v⁻¹ * a = a * v⁻¹ := by
+    calc
+      v⁻¹ * a = v⁻¹ * (a * v) * v⁻¹ := by group
+      _ = v⁻¹ * (v * a) * v⁻¹ := by rw [← hv]
+      _ = a * v⁻¹ := by group
+  have ha : (v⁻¹ * u) * a = a * (v⁻¹ * u) := by
+    calc
+      (v⁻¹ * u) * a = v⁻¹ * (u * a) := by group
+      _ = v⁻¹ * (a * u) := by rw [hu]
+      _ = (v⁻¹ * a) * u := by group
+      _ = (a * v⁻¹) * u := by rw [hv']
+      _ = a * (v⁻¹ * u) := by group
+  have hb : (v⁻¹ * u) * b = b * (v⁻¹ * u) := by
+    calc
+      (v⁻¹ * u) * b = v⁻¹ * (u * b * u⁻¹) * u := by group
+      _ = v⁻¹ * (v * b * v⁻¹) * u := by rw [heq]
+      _ = b * (v⁻¹ * u) := by group
+  have hh := h (v⁻¹ * u) ha hb
+  calc
+    u = v * (v⁻¹ * u) := by group
+    _ = v := by rw [hh, mul_one]
+
+theorem round50_rigidity_arithmetic :
+    (241920 : ℕ) = 360*672 ∧
+    241920=7560*32 ∧
+    1008-672=336 ∧ 336<672 ∧
+    32*4=128 ∧ 1024=16*64 := by norm_num
+
+theorem round50_outer_genus :
+    (12 : ℚ)*(-2+(1-1/2)+(1-1/2)+(1-1/6)) = -2 := by norm_num
+
+#print axioms round50_centralizer_orbit_injective
+#print axioms round50_rigidity_arithmetic
+#print axioms round50_outer_genus
+
+end InverseGalois
