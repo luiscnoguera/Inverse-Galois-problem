@@ -765,3 +765,17 @@ theorem a6_maximal_index_arithmetic :
 #print axioms a6_maximal_index_arithmetic
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Exact integer check of the rational conic point used in Round31.
+theorem cubic_witness_conic :
+    (821 : ℤ)^2 - 205*4^2 = 819^2 := by norm_num
+
+theorem cubic_witness_counts :
+    (6 : ℕ)*360=2160 ∧ 90*80=7200 := by norm_num
+
+#print axioms cubic_witness_conic
+#print axioms cubic_witness_counts
+
+end InverseGalois
