@@ -1120,3 +1120,33 @@ theorem fermat_prime_torsion_orders :
 #print axioms fermat_prime_torsion_orders
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Numerical parity core of the alternating-vector cyclic detector.
+theorem even_cycle_weight_parity (m : ℕ) :
+    (2*m)%4=2 ↔ m%2=1 := by omega
+
+-- Two adjacent entries in a binary alternating cycle have opposite values.
+theorem binary_adjacent_sum :
+    ∀ a b : Bool, a ≠ b → (if a then 1 else 0 : ℕ) +
+      (if b then 1 else 0 : ℕ) = 1 := by decide
+
+-- Passing to a direct summand preserves a vanishing ambient obstruction.
+theorem zero_of_split_additive_injection
+    {M N : Type*} [AddCommGroup M] [AddCommGroup N]
+    (i : M →+ N) (r : N →+ M) (h : ∀ x : M, r (i x) = x)
+    (x : M) (hx : i x = 0) : x = 0 := by
+  rw [← h x, hx, map_zero]
+
+theorem alternating_polynomial_degrees :
+    (25 : ℕ) = 5^2 ∧ (25-1)%6=0 ∧
+    (625 : ℕ)=5^4 ∧ (625-1)%12=0 ∧
+    (3*5 : ℕ)%7≠0 := by norm_num
+
+#print axioms even_cycle_weight_parity
+#print axioms binary_adjacent_sum
+#print axioms zero_of_split_additive_injection
+#print axioms alternating_polynomial_degrees
+
+end InverseGalois

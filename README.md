@@ -71,3 +71,6 @@ The initial four Lean lemmas and six finite examples compiled successfully at [7
 
 
 - [Round 44: mixed-prime soluble kernels and alternating/Mathieu recovery](research/ROUND-44.md).
+
+
+- [Round 45: binary cyclic detection and alternating cyclotomic-anchor families](research/ROUND-45.md).
