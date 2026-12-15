@@ -711,3 +711,18 @@ theorem m23_wreath_order :
 #print axioms m23_wreath_order
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Finite arithmetic, not formalization of the published regular covers.
+theorem sporadic_quadratic_parameters :
+    (32 : ℕ)^2 % 73 = 2 ∧ (21 : ℕ)^2 % 73 = 3 ∧
+    (4+7*21)%73=5 ∧ ((4 : ZMod 73)-7*21)=3 := by decide
+
+theorem simultaneous_sporadic_order :
+    (4 : ℕ)*443520^2*44352000^2=1547792812926723686400000000 := by norm_num
+
+#print axioms sporadic_quadratic_parameters
+#print axioms simultaneous_sporadic_order
+
+end InverseGalois
