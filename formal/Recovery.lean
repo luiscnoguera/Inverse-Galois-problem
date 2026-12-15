@@ -1165,3 +1165,20 @@ theorem round46_group_orders :
 #print axioms round46_group_orders
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Exact twisted Mestre derivative-square certificate, cleared denominators.
+theorem round47_twisted_mestre (x : ℚ) :
+    (-6724*x^3+16236*x)*(x^5-6*x^3+8*x) -
+      (5*x^4-18*x^2+8)*(-1681*x^4+8118*x^2-8712) =
+      (-41*x^4+174*x^2-264)^2 := by ring
+
+theorem round47_orders :
+    (60 : ℕ)*360=21600 ∧ 120*720=86400 ∧
+    131072=2^17 := by norm_num
+
+#print axioms round47_twisted_mestre
+#print axioms round47_orders
+
+end InverseGalois
