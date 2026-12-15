@@ -959,3 +959,44 @@ theorem modular_frobenius_discriminants :
 #print axioms modular_frobenius_discriminants
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- The trivial-coefficient cup of the two coordinate characters
+-- cannot be a coboundary: a coboundary is symmetric on an abelian group.
+theorem additive_coboundary_symmetric
+    {A M : Type*} [AddCommGroup A] [AddCommGroup M]
+    (b : A → M) (x y : A) :
+    b x + b y - b (x+y) = b y + b x - b (y+x) := by
+  rw [add_comm (b x) (b y), add_comm x y]
+
+theorem cross_cup_not_coboundary
+    {F : Type*} [Field F] :
+    ¬ ∃ b : F × F → F, ∀ x y : F × F,
+      x.1 * y.2 = b x + b y - b (x+y) := by
+  rintro ⟨b, h⟩
+  have hc := (h (1,0) (0,1)).trans
+    ((additive_coboundary_symmetric b (1,0) (0,1)).trans
+    (h (0,1) (1,0)).symm)
+  have h10 : (1 : F) = 0 := by simpa using hc
+  exact one_ne_zero h10
+
+theorem mixed_legendre_arithmetic :
+    (4 : ℤ)^2 - 4*7 = -12 ∧
+    (0 : ℤ)^2 - 4*7 = -28 ∧
+    (31 : ℕ) % 5 = 1 ∧
+    (40 : ℕ) % 5 = 0 ∧
+    (40 : ℕ) % 25 ≠ 0 ∧
+    (7200 : ℕ)*5^9 = 14062500000 := by norm_num
+
+theorem two_coordinate_character_det
+    {F : Type*} [Field F] (a b c : F) (ha : a ≠ 0) (hc : c ≠ 0) :
+    a*c - 0*b ≠ 0 := by
+  simpa using mul_ne_zero ha hc
+
+#print axioms additive_coboundary_symmetric
+#print axioms cross_cup_not_coboundary
+#print axioms mixed_legendre_arithmetic
+#print axioms two_coordinate_character_det
+
+end InverseGalois

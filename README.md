@@ -59,3 +59,6 @@ The initial four Lean lemmas and six finite examples compiled successfully at [7
 
 
 - [Round 40: prescribed modular simple witnesses and coherent noncentral Frattini towers](research/ROUND-40.md).
+
+
+- [Round 41: one-factor irreducible Frattini classification and mixed arithmetic obstruction](research/ROUND-41.md).
