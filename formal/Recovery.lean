@@ -588,3 +588,28 @@ theorem odd_coordinate_tame_obstruction :
 #print axioms odd_coordinate_tame_obstruction
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Finite arithmetic checks only; the local-global theorem uses classical
+-- Tate duality and is not formalized by these lemmas.
+theorem depth_model_residues :
+    (19 : ZMod 37)^12 = 10 ∧
+    (37 : ZMod 19)^6 = 1 ∧
+    (19 : ZMod 487)^162 = 1 ∧
+    (487 : ZMod 19)^6 = 1 := by decide
+
+theorem dyadic_norm_mod_four :
+    ∀ a b : ZMod 4, a^2+b^2 ≠ 3 := by decide
+
+theorem odd_depth_prime_divisibility :
+    (4129 : ℕ)-1=3*1376 ∧
+    (631 : ℕ)-1=9*70 ∧
+    (16633 : ℕ)-1=27*616 ∧
+    (35317 : ℕ)-1=81*436 := by decide
+
+#print axioms depth_model_residues
+#print axioms dyadic_norm_mod_four
+#print axioms odd_depth_prime_divisibility
+
+end InverseGalois
