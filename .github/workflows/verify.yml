@@ -29,6 +29,7 @@ jobs:
       - run: python experiments/round20.py
       - run: python experiments/round21.py
       - run: python experiments/round22.py
+      - run: python experiments/round23.py
   lean:
     runs-on: ubuntu-latest
     steps:

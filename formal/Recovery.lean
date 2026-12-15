@@ -630,3 +630,21 @@ theorem spin_norm_sign_products :
 #print axioms spin_norm_sign_products
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Arithmetic of the class-two model; not a proof of its arithmetic realization.
+theorem class_two_cover_size :
+    (60 : ℕ)*4^5=61440 ∧ 60*4^5*2^10=62914560 := by norm_num
+
+theorem class_two_split_tame :
+    (3433 : ℕ)%4=1 ∧ (3433-1)%8=0 := by norm_num
+
+theorem wedge_independent_pair :
+    (1 : ZMod 2)*1-0*0 ≠ 0 := by decide
+
+#print axioms class_two_cover_size
+#print axioms class_two_split_tame
+#print axioms wedge_independent_pair
+
+end InverseGalois
