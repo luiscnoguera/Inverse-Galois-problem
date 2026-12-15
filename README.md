@@ -4,6 +4,15 @@ Research project by **Luis Noguera** — GCE–PMAM / reduced witness calculus.
 
 Goal: construct finite Galois extensions of Q with prescribed group, and distinguish actual realizations, conditional lifting results and open obligations. The general inverse Galois problem remains open.
 
+
+## Consolidated results (rounds 1–35)
+
+- [Full inventory of all 34 preceding rounds, families, explicit cases and limitations](research/RESULTS-INVENTORY.md).
+- [Round 35: solvable-kernel properization and Frattini-radical reduction](research/ROUND-35.md).
+- [Round 34 exact rank-one certificate and prescribed biquadratic recovery](research/ROUND-34.md), [CI passed](https://github.com/luiscnoguera/Inverse-Galois-problem/actions/runs/49456376746).
+
+These are research proofs and finite certificates, not a full formalization or a claim that the general problem is solved. Recent descent and Hurwitz-geometry inputs require independent review.
+
 ## Research (December 14, 2026)
 
 | Result | Status |
