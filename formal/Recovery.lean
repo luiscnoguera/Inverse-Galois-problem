@@ -807,3 +807,17 @@ theorem hurwitz_torsion_bound_arithmetic : Nat.gcd 16 12 = 4 := by decide
 #print axioms hurwitz_torsion_bound_arithmetic
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Exact arithmetic of the two conics and point-count bound, not a full rank proof.
+theorem original_biquadratic_descent_point :
+    (103077 : ℤ)^2 + 39*224183^2 = 4996875*628^2 ∧
+    39*(273481^2-224183^2) = (7422987-4996875)*628^2 := by norm_num
+
+theorem original_biquadratic_torsion_bound : Nat.gcd 8 20 = 4 := by decide
+
+#print axioms original_biquadratic_descent_point
+#print axioms original_biquadratic_torsion_bound
+
+end InverseGalois
