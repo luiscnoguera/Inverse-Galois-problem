@@ -890,3 +890,72 @@ theorem quadratic_rank_gain_point_identity :
 #print axioms quadratic_rank_gain_point_identity
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Finite coordinate recovery, applied to the congruence layers.
+theorem pi_full_of_private_coordinates
+    {ι G : Type*} [Fintype ι] [DecidableEq ι] [Group G]
+    (H : Subgroup (ι → G))
+    (h : ∀ (i : ι) (a : G), (fun j => if j = i then a else 1) ∈ H) :
+    H = ⊤ := by
+  classical
+  apply top_unique
+  intro x hx
+  have aux : ∀ s : Finset ι, (fun j => if j ∈ s then x j else 1) ∈ H := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+      simpa using (H.one_mem : (1 : ι → G) ∈ H)
+    | @insert i s his ih =>
+      have hm := H.mul_mem (h i (x i)) ih
+      have heq : (fun j => if j ∈ insert i s then x j else 1) =
+          (fun j => if j = i then x i else 1) *
+          (fun j => if j ∈ s then x j else 1) := by
+        funext j
+        by_cases hji : j = i
+        · subst j
+          simp [his, Pi.mul_apply]
+        · simp [hji, Pi.mul_apply]
+      rw [heq]
+      exact hm
+  simpa using aux Finset.univ
+
+-- Numerator identity for the Fricke conic parametrization.
+theorem fricke_norm_identity (c d u : ℚ) :
+    (c*(1+d*u^2))^2-d*(2*c*u)^2=c^2*(1-d*u^2)^2 := by ring
+
+-- Three conjugates of E12 span the trace-zero space after inverting 2.
+theorem trace_zero_span_coefficients (a b c : ℤ) :
+    (-a-c)*(-1)+(a-c)=2*a ∧
+    (-a-c)+(a-c)+(2*b+2*c)=2*b ∧
+    (-a-c)*(-1)+(a-c)*(-1)=2*c ∧
+    (-a-c)+(a-c)*(-1)=-(2*a) := by
+  constructor
+  · ring
+  constructor
+  · ring
+  constructor <;> ring
+
+theorem modular_nonsquare_certificates :
+    (7 : ℕ)^11 % 23 = 22 ∧ 7^36 % 73 = 72 ∧
+    2^168 % 337 = 1 ∧ 3^168 % 337 = 1 ∧
+    7^168 % 337 = 1 ∧ 5^168 % 337 = 336 := by norm_num
+
+theorem modular_twist_squareclasses :
+    (-23 : ℤ)*(-46)=2*23^2 ∧
+    73*146=2*73^2 ∧ 337*19=6403 ∧
+    12^2-19=125 := by norm_num
+
+theorem modular_frobenius_discriminants :
+    (7 : ℕ)^11 % 23=22 ∧
+    33^36 % 73=72 ∧ 97^168 % 337=336 := by norm_num
+
+#print axioms pi_full_of_private_coordinates
+#print axioms fricke_norm_identity
+#print axioms trace_zero_span_coefficients
+#print axioms modular_nonsquare_certificates
+#print axioms modular_twist_squareclasses
+#print axioms modular_frobenius_discriminants
+
+end InverseGalois

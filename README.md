@@ -56,3 +56,6 @@ The initial four Lean lemmas and six finite examples compiled successfully at [7
 ## Round 5 — elliptic arithmetic transfer and a counterexample
 
 [Proofs and limitations](research/ROUND-05.md): simultaneous four-point central binary obstruction transfer using an elliptic curve of positive rank, local Brauer evaluations and Faltings; an explicit family of regular A_n quotients (n=5,7 mod 8) whose nonzero constant spin obstruction survives every rational base change; independent multivariable parameters via rational twists and Weil restriction, with odd-order descent and a cubic parameter certificate. No general IGP proof or counterexample to IGP is claimed. No newly open group realized. Round 4 CI passed at [f035e15](https://github.com/luiscnoguera/Inverse-Galois-problem/actions/runs/49387385945). Round 5 adds four formal lemmas; CI status must be checked.
+
+
+- [Round 40: prescribed modular simple witnesses and coherent noncentral Frattini towers](research/ROUND-40.md).
