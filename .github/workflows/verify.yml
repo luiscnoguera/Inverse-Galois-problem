@@ -51,6 +51,7 @@ jobs:
       - run: python experiments/round45.py
       - run: python experiments/round46.py
       - run: python experiments/round47.py
+      - run: python experiments/round48.py
       - name: Restricted PGL2(23) Nielsen test
         run: |
           g++ -O3 -std=c++17 experiments/round39_nielsen.cpp -o /tmp/round39_nielsen

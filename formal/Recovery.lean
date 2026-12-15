@@ -1182,3 +1182,32 @@ theorem round47_orders :
 #print axioms round47_orders
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Exact simplification of the S3 quotient map in Koenig section 5.4.
+theorem round48_anharmonic_numerator (y : ℚ) :
+    528125*y^6-1584375*y^5-2087394*y^4+6815413*y^3-
+      2087394*y^2-1584375*y+528125 =
+    528125*(y^2-y+1)^3-5256144*y^2*(y-1)^2 := by ring
+
+-- Trace-zero cubic: two differences recover the quadratic coefficient.
+theorem round48_cubic_difference (u v w : ℚ) :
+    (u-v)^2-(u-v)*(u-w)+(u-w)^2+
+      3*(u*v+u*w+v*w)=(u+v+w)^2 := by ring
+
+theorem round48_special_parameter :
+    (4/751689 : ℚ) -
+       (4*5256144/396985753125)*(-23/27) =
+        6674108/132328584375 := by norm_num
+
+theorem round48_order_certificate :
+    (20160 : ℕ)*6=120960 ∧
+    7+14=21 ∧ 1+5+15=21 := by norm_num
+
+#print axioms round48_anharmonic_numerator
+#print axioms round48_cubic_difference
+#print axioms round48_special_parameter
+#print axioms round48_order_certificate
+
+end InverseGalois

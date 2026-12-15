@@ -80,3 +80,6 @@ The initial four Lean lemmas and six finite examples compiled successfully at [7
 
 
 - [Round 47: universal binary relation recovery and compatible relative alternating witnesses](research/ROUND-47.md).
+
+
+- [Round 48: primary fusion and prescribed S3 outer actions on PSL3(4)](research/ROUND-48.md).
