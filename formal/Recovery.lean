@@ -779,3 +779,17 @@ theorem cubic_witness_counts :
 #print axioms cubic_witness_counts
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Exact polynomial identity of the rational Hurwitz branch-position map.
+theorem hurwitz_branch_identity (s : ℤ) :
+    -32*s^5-(s-1)^4*(5*s^2+4*s+1)=-(s+1)^4*(5*s^2-4*s+1) := by ring
+
+theorem hurwitz_genus_arithmetic :
+    (-2 : ℤ)*6+(6-2)+(6-3)+(6-3) = -2 := by norm_num
+
+#print axioms hurwitz_branch_identity
+#print axioms hurwitz_genus_arithmetic
+
+end InverseGalois
