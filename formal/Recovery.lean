@@ -1211,3 +1211,20 @@ theorem round48_order_certificate :
 #print axioms round48_order_certificate
 
 end InverseGalois
+
+namespace InverseGalois
+
+theorem round49_local_capacity :
+    (3701 : ℕ) % 25 = 1 ∧ 3701 % 125 ≠ 1 := by norm_num
+
+theorem round49_outer_norm :
+    (1/2 : ℚ)^2 - 69*(1/2)^2 = -17 := by norm_num
+
+theorem round49_outer_square :
+    (-3 : ℤ) * (-23) = 69 := by norm_num
+
+#print axioms round49_local_capacity
+#print axioms round49_outer_norm
+#print axioms round49_outer_square
+
+end InverseGalois

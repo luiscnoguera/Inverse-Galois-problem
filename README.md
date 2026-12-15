@@ -83,3 +83,6 @@ The initial four Lean lemmas and six finite examples compiled successfully at [7
 
 
 - [Round 48: primary fusion and prescribed S3 outer actions on PSL3(4)](research/ROUND-48.md).
+
+
+- [Round 49: compatible binary and ternary A5 lifting, and outer conic obstruction](research/ROUND-49.md).
