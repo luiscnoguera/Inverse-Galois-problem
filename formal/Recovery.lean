@@ -726,3 +726,26 @@ theorem simultaneous_sporadic_order :
 #print axioms simultaneous_sporadic_order
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Exact identity for the hidden norm in the Malle family.
+theorem malle_hidden_norm (a t : ℤ) :
+    let C := 8*a^4-688*a^3+16524*a^2-157464*a+531441
+    let H := 2*a^2*(2*a^2-44*a+243)
+    t^2+C*t+H^2=(t-H)^2+t*(2*a-27)^4 := by
+  dsimp
+  ring
+
+theorem outer_obstruction_mod41 :
+    (3 : ℕ)^20 % 41 = 40 ∧
+    2^20 % 41 = 1 ∧ 5^20 % 41 = 1 := by norm_num
+
+theorem s3_sign_discriminant :
+    (31752 : ℕ)=2*126^2 := by norm_num
+
+#print axioms malle_hidden_norm
+#print axioms outer_obstruction_mod41
+#print axioms s3_sign_discriminant
+
+end InverseGalois
