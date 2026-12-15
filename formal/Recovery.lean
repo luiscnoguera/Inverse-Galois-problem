@@ -664,3 +664,18 @@ theorem swap_image_on_two_torsion :
 #print axioms swap_image_on_two_torsion
 
 end InverseGalois
+
+namespace InverseGalois
+
+-- Finite checks only. The weighted Hall-Petrescu proof is in ROUND-25.md.
+theorem weighted_exponent_examples :
+    (2 : ℕ)^3 = 8 ∧ 2^2 = 4 ∧ 2^1 = 2 ∧
+    2^6 = 64 ∧ 2^10 = 1024 := by norm_num
+
+theorem nondecomposable_quotient_order :
+    (4 : ℕ)^4 * 2^6 = 16384 ∧ 4^4 * 2^5 = 8192 := by norm_num
+
+#print axioms weighted_exponent_examples
+#print axioms nondecomposable_quotient_order
+
+end InverseGalois
