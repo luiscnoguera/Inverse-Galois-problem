@@ -1,0 +1,27 @@
+# Round 61 — Sharp finite thresholds and exhaustive arithmetic search
+
+Luis Noguera research project. Base 88e7492d7d328fd5c6f7be3cd846c6d6cc9c04ff. Main unchanged. Retain R50 rigid-cover theorem and R51 conditional support bound d0 in D=< -1,2,3,5,7 >. This round tests the fixed genus-zero parameter model, not all possible A-lifts.
+
+## 1. Exact group thresholds
+
+Write S=PSL3(4), A=Aut(S), B=A/S, N=phi(ker rho) for a weak lift of a surjective outer character. By the ATLAS lists (GAP CTblLib L3(4).D12 and L3(4)), if phi is not proper its image is contained in a maximal subgroup surjecting to B, and |N| divides one of 192,72,60,21. Thus |N|>192 suffices, and the upper bound 192 is sharp at the finite-group level (take the order-2304 maximal subgroup itself, whose image is B). This does not assert a weak arithmetic lift with kernel 192 over every fixed L.
+
+The smallest realizable subgroup order m of S for which divisibility m||N| alone excludes every listed maximal intersection order is 80. Indeed the divisors of 20160 below 80 not dividing any listed order are 14,28,35,40,42,45,56,63,70. Exclude 35,63,70 by the maximal-subgroup orders of S (960,360,168,72). For 40,45 the number of Sylow-5 subgroups would be 1, so the hypothetical group would lie in the normalizer of order 10. For 14,28,42 the Sylow-7 subgroup would be normal, forcing containment in its normalizer of order 21, impossible. Order 56 would force containment in a maximal PSL3(2) of order 168, with index 3; the simple group PSL3(2) has no nontrivial action on three cosets. Order 80 exists by R60 (2^4:C5), and divides none of the four orders. This is minimality for this divisibility-only criterion, not minimality for every possible subgroup conjugacy or marked local test. R60 realizes the order-80 test over Q2 when 2 splits in the fixed outer field.
+
+## 2. Finite arithmetic bounds and search
+
+Enumerate x^3+a*x+b, -20<=a<=20, 1<=b<=20, using b>0 since replacing x by -x preserves splitting fields. Exclude rational roots (integer divisors of b), zero discriminant and square discriminant. Each remaining cubic has S3 splitting group. Let Delta=-4a^3-27b^2, q=sf(-3Delta), with sf the signed squarefree representative. Enumerate prime d in [11,97], excluding d=sf(Delta) so the prescribed outer field is S3 x C2. Enumerate all 32 squareclasses d0 in D. Bounds |Delta|<=42800, |q|<=128400, |d0|<=210, |dd0|<=20370.
+
+For each triple of data, compute all Hilbert symbols (sf(dd0),q)_v at infinity, 2, and odd primes dividing either entry. At all other places the symbol is automatically +1. Use the standard explicit local formulas; verify reciprocity (even number of ramified places). Brauer-Hasse-Noether and the conic norm criterion make the test exact, not a bounded search for rational coordinates. In particular a negative result rules out rational points of that conic at every height.
+
+Executed exact Python search: 740 S3 cubic coefficient pairs, 21 primes d, 15529 admissible (a,b,d) records, 496928 candidate twists. Histogram by number of split d0 candidates: 0:7877; 1:272; 2:1459; 4:2901; 8:2192; 16:261; 32:567. These are polynomial records, not distinct number fields. All 567 universally positive records in this box have q=1. In general the possible positive counts are powers of 2: bilinearity in d0 makes the solution set empty or an affine coset of the kernel of D -> Br(Q)[2], u -> (u,q).
+
+## 3. Exact negative and positive certificates
+
+Minimum polynomial height H=max(|a|,b) first, then d: (H,d,a,b)=(1,13,1,1). The polynomial x^3+x+1 is irreducible, Delta=-31, q=93. At 13, 93=2 mod13 is a nonsquare (2^6=-1 mod13); all d0 are 13-adic units. Hence (13*d0,93)_13=-1 for every d0. Equivalently Q13(sqrt(93))/Q13 is unramified quadratic, and its norm valuations are even, whereas v13(13*d0)=1. The conic is impossible for every R51 twist candidate. At height 1 neither admissible cubic gives this universal obstruction for d=11, as the exhaustive verifier checks. For d minimized first, then height, (d,H,a,b)=(11,2,-2,2). Here x^3-2x+2 is irreducible, Delta=-76, q=57, and 57=2 mod11 with 2^5=-1 mod11. The same norm argument applies. These are certificates against the R50/R51 genus-zero model, not against the existence of another A-lift.
+
+Positive example (H,d,a,b)=(2,11,0,2). The cubic x^3+2 is Eisenstein at 2, Delta=-108, q=1. For every d0 the conic X^2-Y^2=d*d0 Z^2 has the rational point ((dd0+1)/2,(dd0-1)/2,1). R50 twisted-cover/HIT theorem therefore gives infinitely many proper A lifts above this prescribed S3 x C2 field, independently of the unknown d0. More generally any noncube a in Q* gives a pure cubic x^3-a with discriminant -27a^2 and q square, so every independent quadratic component is permitted. This special family is already implicit in R50; it is not a solution for arbitrary fixed L. No explicit defining upper polynomial is computed.
+
+## 4. Accounting and limits
+
+The bounded search does not settle the common global witness for the 7877 negative records: it refutes only the given parameter mechanism (assuming the R51 support theorem). No finite height bound for all rational points on X_rho or all A-extension defining polynomials follows from Beal or its stated inequalities. No Lean or independent audit. The original universal target stays 3/4. References: https://www.math.rwth-aachen.de/homes/sam/ctbllib/ctbltoc/data/L3(4).html ; https://www.math.rwth-aachen.de/homes/Thomas.Breuer/ctbllib/ctbltoc/data/L3(4).D12.html ; R50, R51, R56, R60. Exact search executed locally and verifier supplied.
