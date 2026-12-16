@@ -1,5 +1,5 @@
 # Master roadmap — inverse Galois over Q under Schinzel H
-Checkpoint R69. Sole conjectural premise: ordinary Schinzel H over Q. Inherited certificates are research results pending independent audit. Do not count conditional results as unconditional or finite searches as general proofs. The objective is existence of a realization of each finite group, not proper lifting over every fixed quotient field.
+Checkpoint R70. Sole conjectural premise: ordinary Schinzel H over Q. Inherited certificates are research results pending independent audit. Do not count conditional results as unconditional or finite searches as general proofs. The objective is existence of a realization of each finite group, not proper lifting over every fixed quotient field.
 
 ## Universal obligations
 - [ ] F1: elementary noncentral Frattini kernels, all primes and irreducible modules.
@@ -9,6 +9,9 @@ Checkpoint R69. Sole conjectural premise: ordinary Schinzel H over Q. Inherited 
   - [x] Permutation modules of ordered-tuple stabilizers in S_n with remaining degree >=4 and direct summands (R69, H via R68).
   - [x] Irreducible fully deleted module D_n for even n>=8: every realization for n divisible by 4, selected Selmer fields for every even n, and simultaneous R68 selection under H (R69).
   - [x] Odd n>=5 natural deleted module: all extensions split (R69).
+  - [x] All nontrivial irreducible binary modules of A5 and S5 have H^2=0 (R70); all minimal Frattini layers of one selected S5 field covered under H.
+  - [x] For S5^r, binary modules with a Steinberg factor or at least three nontrivial factors split; two active natural factors lift on selected fields under H (R70).
+  - [ ] For S5^r, exactly one natural factor: cross cups with other factors' sign classes; sufficient degree-six resolvent norm conditions (R70), simultaneous selection unproved.
   - [ ] Other irreducible binary modules; cohomology generators and arithmetic norm or residue tests.
 - [ ] F2: finite first-layer selection for every realized quotient G (R50 reduction). R68 assumes a regular realization with a split rational fiber; such a model has not been established for every realized G.
 - [ ] F3: closure of a selectable class under iterative lifting, if using that approach. Not an independent requirement if F2 holds for every realized G, since one may reselect a field at each induction step.
@@ -39,8 +42,10 @@ Checkpoint R69. Sole conjectural premise: ordinary Schinzel H over Q. Inherited 
 - R69: assume Sha^2=0 for arbitrary finite binary modules. Explicit order-32 dual module and biquadratic field counterexample. Does not settle the special inflated irreducible-class case.
 - R69: PGL2(p), p=+/-1 mod24, three rational branch points. All rational outside classes are involutions; a generating triple would be dihedral.
 
+- R70: universal cyclic detection even for irreducible binary modules fails: H^1(A5,F4^2) has dimension two and restricts trivially to every cyclic subgroup. This does not imply a nonzero inflated Frattini obstruction.
+
 ## Next independent tasks
-1. Compute H^2 for other low-dimensional irreducible S_n/A_n modules, seek coefficient sequences giving norm/connecting-map obstructions like D_n. Do not conflate a permutation module with its nonsplit subquotients.
+1. Test the simultaneous degree-six resolvent norms of R70; compute H^2 for other low-dimensional irreducible S_n/A_n modules, seek coefficient sequences giving norm/connecting-map obstructions like D_n. Do not conflate a permutation module with its nonsplit subquotients.
 2. Investigate detection for irreducible dual modules and local lifting via selected inertia, not arbitrary-module Sha vanishing. The finite counterexample above has reducible module.
 3. Search four-point Nielsen classes for PGL2(p) in excluded range; verify arithmetic descent, not merely geometric genus.
 4. Compute R65 quadric constants for A6 or find a different admissible-action family.
