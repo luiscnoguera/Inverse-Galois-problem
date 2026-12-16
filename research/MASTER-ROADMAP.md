@@ -1,5 +1,5 @@
 # Master roadmap — inverse Galois over Q under Schinzel H
-Checkpoint R71. Sole conjectural premise: ordinary Schinzel H over Q. Inherited certificates are research results pending independent audit. Do not count conditional results as unconditional or finite searches as general proofs. The objective is existence of a realization of each finite group, not proper lifting over every fixed quotient field.
+Checkpoint R73. Sole conjectural premise: ordinary Schinzel H over Q. Inherited certificates are research results pending independent audit. Do not count conditional results as unconditional or finite searches as general proofs. The objective is existence of a realization of each finite group, not proper lifting over every fixed quotient field.
 
 ## Universal obligations
 - [ ] F1: elementary noncentral Frattini kernels, all primes and irreducible modules.
@@ -65,3 +65,8 @@ Every new result must identify its exact hypotheses, proof, dependencies, counte
 - DEMONSTRATED: ROUND-71 sections 1–5; written mathematical proofs, with finite exact Python certificates executed for R70 cohomology audit, S5 six-point action, S6 stable-elements H^2, Malle discriminant identities, modular range. Conditional selections use H and R68, not new conjectures. No Lean certificate.
 - REFUTED: extending the S5 even-permutation odd-orbit test to all degree-six actions: cycle type (4,2). This refutes that test only, not the S6^r norm assertion. Previously refuted routes remain parked.
 - PENDING: universal F1/F2, F3 if restricted-class iteration, S1 beyond the new selected-factor class, uncovered S2/S3/S4, and U1. Exact U1 lemma is in ROUND-71 section 0. No complete conditional proof of IGP.
+
+## R72–R73 status
+- DEMONSTRATED: R72 prescribed A6^r lifts with S6-type stabilizer outer actions (classical alternating construction); perfect-product Kunneth elimination.
+- DEMONSTRATED: R73 all nontrivial irreducible binary kernels over one selected A5^r field for each r, unconditionally, including the two-active cups. Written proof via regular sign cover, unramified 2-adic fiber, local cup vanishing and Poitou–Tate.
+- PENDING: central and odd A5^r kernels on a compatible selected field; S6^r cross norms; all universal obligations. No new Lean or executed finite computation in R72–73. No universal IGP conclusion.
