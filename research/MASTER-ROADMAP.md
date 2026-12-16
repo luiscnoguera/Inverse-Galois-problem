@@ -1,5 +1,5 @@
 # Master roadmap — inverse Galois over Q under Schinzel H
-Checkpoint R71. Sole conjectural premise: ordinary Schinzel H over Q. Inherited certificates are research results pending independent audit. Do not count conditional results as unconditional or finite searches as general proofs. The objective is existence of a realization of each finite group, not proper lifting over every fixed quotient field.
+Checkpoint R72. Sole conjectural premise: ordinary Schinzel H over Q. Inherited certificates are research results pending independent audit. Do not count conditional results as unconditional or finite searches as general proofs. The objective is existence of a realization of each finite group, not proper lifting over every fixed quotient field.
 
 ## Universal obligations
 - [ ] F1: elementary noncentral Frattini kernels, all primes and irreducible modules.
@@ -59,9 +59,13 @@ Checkpoint R71. Sole conjectural premise: ordinary Schinzel H over Q. Inherited 
 4. Compute R65 quadric constants for A6 or find a different admissible-action family.
 5. Continue original-source GAR and Lie literature audit; retain author credits. In particular remaining primes with all of 2,3,7 square, nonprime-field low ranks, and nontrivial stabilizer outer actions not covered by R71.
 
-Every new result must identify its exact hypotheses, proof, dependencies, counterexample scope and credit. Keep main unchanged until an audited decision to integrate. No general IGP conclusion at R71.
+Every new result must identify its exact hypotheses, proof, dependencies, counterexample scope and credit. Keep main unchanged until an audited decision to integrate. No general IGP conclusion at R72.
 
 ## R71 status record (three states)
 - DEMONSTRATED: ROUND-71 sections 1–5; written mathematical proofs, with finite exact Python certificates executed for R70 cohomology audit, S5 six-point action, S6 stable-elements H^2, Malle discriminant identities, modular range. Conditional selections use H and R68, not new conjectures. No Lean certificate.
 - REFUTED: extending the S5 even-permutation odd-orbit test to all degree-six actions: cycle type (4,2). This refutes that test only, not the S6^r norm assertion. Previously refuted routes remain parked.
 - PENDING: universal F1/F2, F3 if restricted-class iteration, S1 beyond the new selected-factor class, uncovered S2/S3/S4, and U1. Exact U1 lemma is in ROUND-71 section 0. No complete conditional proof of IGP.
+
+## R72
+- DEMONSTRATED under H: all elementary irreducible binary embedding problems on one selected A5^r field for each r, using disjoint ramification and cyclic restriction of natural H^1 classes. See ROUND-72.md.
+- PENDING: odd kernels for A5^r, mixed products, S6^r cross norms and all universal obligations. No new refutation or computational certificate in R72.
