@@ -1,5 +1,5 @@
 # Master roadmap — inverse Galois over Q under Schinzel H
-Checkpoint R70. Sole conjectural premise: ordinary Schinzel H over Q. Inherited certificates are research results pending independent audit. Do not count conditional results as unconditional or finite searches as general proofs. The objective is existence of a realization of each finite group, not proper lifting over every fixed quotient field.
+Checkpoint R71. Sole conjectural premise: ordinary Schinzel H over Q. Inherited certificates are research results pending independent audit. Do not count conditional results as unconditional or finite searches as general proofs. The objective is existence of a realization of each finite group, not proper lifting over every fixed quotient field.
 
 ## Universal obligations
 - [ ] F1: elementary noncentral Frattini kernels, all primes and irreducible modules.
@@ -11,12 +11,12 @@ Checkpoint R70. Sole conjectural premise: ordinary Schinzel H over Q. Inherited 
   - [x] Odd n>=5 natural deleted module: all extensions split (R69).
   - [x] All nontrivial irreducible binary modules of A5 and S5 have H^2=0 (R70); all minimal Frattini layers of one selected S5 field covered under H.
   - [x] For S5^r, binary modules with a Steinberg factor or at least three nontrivial factors split; two active natural factors lift on selected fields under H (R70).
-  - [ ] For S5^r, exactly one natural factor: cross cups with other factors' sign classes; sufficient degree-six resolvent norm conditions (R70), simultaneous selection unproved.
+  - [x] For S5^r, the remaining one-active-factor cross cups vanish on a single selected field under H: R71 proves simultaneous sextic norms (including global, not just local, membership). Together with the other R70 cases this covers every minimal binary layer over that selected quotient.
   - [ ] Other irreducible binary modules; cohomology generators and arithmetic norm or residue tests.
 - [ ] F2: finite first-layer selection for every realized quotient G (R50 reduction). R68 assumes a regular realization with a split rational fiber; such a model has not been established for every realized G.
 - [ ] F3: closure of a selectable class under iterative lifting, if using that approach. Not an independent requirement if F2 holds for every realized G, since one may reselect a field at each induction step.
-- [ ] S1: A6 proper lifting for admissible outer actions or a sufficient selectable substitute. Weak criterion credited to Jaswal (R66). R65/66 quadric constants a0,c,D not yet computed.
-- [ ] S2: remaining linear/symplectic ranges. For PGL2(p), p=+/-1 mod24, three rational branch points now rigorously excluded (R69); try four-point Hurwitz spaces or modular constructions.
+- [ ] S1: universal A6 proper lifting remains open. R71 proves proper relative lifts for marked pairs passing a Jones--Roberts conic, including b=2 or 5, and powers when all orbit-stabilizer pairs pass; (41,3) is outside the three conic templates. Weak criterion credited to Jaswal (R66).
+- [ ] S2: remaining linear/symplectic relative ranges. R71 gives unconditional PGL2(p) realization and a marked relative lift at the cyclotomic sign via Serre's explicit curve. General prescribed quadratic characters and regular split-fiber models are not supplied.
 - [ ] S3: remaining Lie types and nonprime fields. Check original GAR/regular-realization literature, with exact hypotheses. No count from abstracts alone.
 - [ ] S4: choose compatible quotient realizations for arbitrary simple-kernel extensions, not every fixed field. R64/R65/R66/R67 provide covered subfamilies.
 - [ ] U1: least-order counterexample induction under H after these universal obligations, or a different sufficient universal construction.
@@ -45,10 +45,10 @@ Checkpoint R70. Sole conjectural premise: ordinary Schinzel H over Q. Inherited 
 - R70: universal cyclic detection even for irreducible binary modules fails: H^1(A5,F4^2) has dimension two and restricts trivially to every cyclic subgroup. This does not imply a nonzero inflated Frattini obstruction.
 
 ## Next independent tasks
-1. Test the simultaneous degree-six resolvent norms of R70; compute H^2 for other low-dimensional irreducible S_n/A_n modules, seek coefficient sequences giving norm/connecting-map obstructions like D_n. Do not conflate a permutation module with its nonsplit subquotients.
+1. Extend the R71 selection to other modules and compute H^2 for other low-dimensional irreducible S_n/A_n modules, seek coefficient sequences giving norm/connecting-map obstructions like D_n. Do not conflate a permutation module with its nonsplit subquotients.
 2. Investigate detection for irreducible dual modules and local lifting via selected inertia, not arbitrary-module Sha vanishing. The finite counterexample above has reducible module.
-3. Search four-point Nielsen classes for PGL2(p) in excluded range; verify arithmetic descent, not merely geometric genus.
-4. Compute R65 quadric constants for A6 or find a different admissible-action family.
+3. Extend the PGL2(p) modular bypass to other prescribed quadratic characters or use four-point families; verify arithmetic descent, not merely geometric genus.
+4. Treat A6 marked pairs outside R71's conics, starting from (41,3), without equating failure of these covers with failure of the embedding problem.
 5. Continue original-source GAR and Lie literature audit; retain author credits.
 
-Every new result must identify its exact hypotheses, proof, dependencies, counterexample scope and credit. Keep main unchanged until an audited decision to integrate. No general IGP conclusion at R69.
+Every new result must identify its exact hypotheses, proof, dependencies, counterexample scope and credit. Keep main unchanged until an audited decision to integrate. No general IGP conclusion at R71.
