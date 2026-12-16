@@ -1,0 +1,27 @@
+# Round 60 — One local witness of order 80
+
+Luis Noguera research project. Base f5032547786f2775218e170caaaabfb88dcf98b7. Main unchanged. The new theorem replaces simultaneous 5/7 conditions by one local condition when 2 splits in the prescribed outer field. It is not a global approximation theorem.
+
+## 1. Surjectivity criterion
+
+Let S=PSL3(4), A=Aut(S), B=A/S, and fix a surjective outer character rho:Gamma_Q -> B with field L. If a weak lift phi has 80 dividing |phi(ker rho)|, it is proper. Indeed otherwise its image is contained in a maximal proper subgroup M of A surjecting onto B. The complete ATLAS list (GAP CTblLib L3(4).D12) gives orders 2304,864,720,252 for these four types, hence |M intersect S|=192,72,60,21. None is divisible by 80. The maximal groups containing S have proper image in B and cannot contain phi(Gamma_Q). This is independent of R56's order-35 criterion. It suffices that the kernel contains a subgroup of order 80, even if it has no element of order 7.
+
+## 2. The order-80 group is realizable over Q_2
+
+Let U/Q_2 be the unramified extension of degree 5, with cyclic Galois group C5. The multiplicative squareclass space V=U*/U*^2 is an F2[C5]-module. The principal units U_1=1+2 O_U map onto U_1/U_2 = additive F32, where U_2=1+4 O_U. Every square in U_1 lies in U_2; also U_1 intersect U*^2=U_1^2, because a square root of a principal unit has valuation zero and residue 1 in characteristic two. Therefore this quotient is an F2[C5]-quotient of the principal-unit squareclass submodule of V. On F32 the generator acts by Frobenius x -> x^2, of order 5. Its fixed subspace is F2, of dimension 1; the remaining irreducible dimension-4 component exists since Phi_5(x)=x^4+x^3+x^2+x+1 is irreducible over F2. Maschke (5 odd) splits the quotient and gives a stable irreducible subspace W of V of dimension 4.
+
+Adjoin square roots of representatives of a basis of W to U. By Kummer theory the resulting field E/U has Galois group dual(W)=C2^4. It is normal over Q_2 by C5-stability of W. The exact sequence over Q_2 splits by Schur-Zassenhaus and the action on the kernel is nontrivial irreducible. Thus Gal(E/Q_2)=C2^4 semidirect C5, order 80. All nontrivial irreducible 4-dimensional F2-representations of C5 are equivalent by irreducibility of Phi_5.
+
+This group occurs in S: the matrices [[1,v],[0,M]] in SL3(F4), with row v in F4^2 and M in a cyclic order-5 subgroup of SL2(F4), give C2^4 semidirect C5. Their intersection with the scalar center is trivial since the top-left entry is 1. The order-5 action on the additive 4-dimensional F2-space is irreducible (the matrix M is nonidentity of order 5, so its minimal polynomial over F2 must contain Phi_5 and has degree at most 4). Hence the local Galois group just constructed embeds into S.
+
+If 2 splits completely in L, rho|Gamma_Q2=1. The local order-80 surjection composed with the embedding into S is therefore a valid local weak lift. As in R57 this determines a nonempty open neighborhood of a point in X_rho(Q_2); any rational point in it gives a proper global lift by Section 1. The condition is genuinely a single-place witness, not a simultaneous condition split across two primes. No assertion that this local witness globalizes is made.
+
+## 3. Limits of the degree-one cycle transfer
+
+R58 gives closed points of every sufficiently large degree meeting each specified local open at a degree-one place. In particular degrees can be consecutive, so their formal difference is a degree-one zero-cycle. This is not a rational point and need not preserve the local conditions under such subtraction. Moreover X_rho already has the identity coset rational point; what is needed is approximation in the specified torsor class, not mere existence. The unconditional theorem of Harpaz-Wittenberg on zero-cycles on homogeneous spaces addresses cycles up to rational equivalence on compactifications, not this rational-point approximation. Florence's examples show that even homogeneous spaces in general can have degree-one zero-cycles and lack rational points. The latter counterexamples are not counterexamples for this X_rho. The published GAR theorem for PSL3(p), p prime congruent to 5 mod12, does not cover PSL3(4); no verified GAR theorem for the required full outer action was located in this round.
+
+The Beal hypothesis is retained. It provides no demonstrated rule taking a signed combination of closed points to a rational point in a specified local torsor class. No use of its conclusion is necessary for the order-80 theorem.
+
+References: https://www.math.rwth-aachen.de/homes/Thomas.Breuer/ctbllib/ctbltoc/data/L3(4).D12.html ; N. Vila, Inverse problem of Galois theory, pp.1065-1066, https://diposit.ub.edu/server/api/core/bitstreams/9c365900-4180-4c23-a089-47e054fe7cc2/content ; O. Wittenberg, Zero-cycles on homogeneous spaces and the inverse Galois problem, https://www.math.univ-paris13.fr/~wittenberg/mfogalois.pdf ; M. Florence, Zero-cycles de degre un sur les espaces homogenes, DOI 10.1155/S1073792804140750.
+
+Accounting: original 3/4, no proper prescribed Q lifting added. This is a new sufficient criterion and a local construction, for the subset of L where 2 splits. No Lean formalization or independent audit; the global one-place approximation remains open.
