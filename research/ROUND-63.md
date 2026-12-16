@@ -23,7 +23,7 @@ Use the two pure braid generators moving x about a and c. A pure braid on an adj
 
 Case I: inner degree 326, genus 39; trivialization degree 652, genus 83. The double cover has exactly 12 ramified cusps, all over collision x=a; eight inner widths 1 and four widths 3. The two other collision directions have no double-cover ramification.
 
-Case II: inner degree 2909, genus 560; trivialization degree 5818, genus 1132. Above collision x=a the double cover is ramified at two width-one cusps and one width-three cusp, in particular the displayed tuple gives width one. There are 28 total ramification points by Riemann-Hurwitz. Both double covers are geometrically connected, so d0 is not constant on either component.
+Case II: inner degree 2909, genus 560; trivialization degree 5818, genus 1132. Above collision x=a the double cover is ramified at two width-one cusps and one width-three cusp, in particular the displayed tuple gives width one. There are 26 total ramification points by Riemann-Hurwitz. Both double covers are geometrically connected, so d0 is not constant on either component.
 
 These genera are for the specified geometric connected ordered components (not a claim of rationality or Q-definition of every component). By Faltings, if a component of genus >1 is defined over Q, its rational points are finite; this does not compute them.
 
